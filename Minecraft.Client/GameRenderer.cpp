@@ -953,10 +953,11 @@ float GameRenderer::ComputeGammaFromSlider(float slider0to100)
     slider = max(slider, 0.0f);
     slider = min(slider, 100.0f);
 
+	// sails: console gamma
     if (slider > 50.0f)
-        return 1.0f + (slider - 50.0f) / 50.0f * 3.0f; // 1.0 -> 4.0
+        return 1.0f + (slider - 50.0f) / 50.0f * 0.5f; // 1.0 -> 1.5
     else
-        return 1.0f - (50.0f - slider) / 50.0f * 0.85f; // 1.0 -> 0.15
+        return 1.0f - (50.0f - slider) / 50.0f * 0.4f; // 1.0 -> 0.6
 }
 
 void GameRenderer::CachePlayerGammas()
