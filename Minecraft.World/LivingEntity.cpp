@@ -1401,6 +1401,13 @@ void LivingEntity::jumpFromGround()
 	{
 		yd += (getEffect(MobEffect::jump)->getAmplifier() + 1) * .1f;
 	}
+    if (isSprinting())
+    {
+        float rr = yRot * Mth::RAD_TO_GRAD;
+
+        xd -= Mth::sin(rr) * 0.2f;
+        zd += Mth::cos(rr) * 0.2f;
+    }
 	this->hasImpulse = true;
 
 	if (g_superJump && this->instanceof(eTYPE_PLAYER)) yd = 01.0f; // Sails: this code controls the super jump height
