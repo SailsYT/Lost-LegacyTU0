@@ -1295,9 +1295,11 @@ MobType LivingEntity::getMobType()
 	return UNDEFINED;
 }
 
+// sails: i need to remove the old sprinting code for the checkbox
+// 4J code scares me
 void LivingEntity::setSprinting(bool value)
 {
-	if (g_sprintCheat || (!value && isSprinting()))
+	if (!value && isSprinting())
 	Entity::setSprinting(value);
 
 	AttributeInstance *speed = getAttribute(SharedMonsterAttributes::MOVEMENT_SPEED);
@@ -1400,13 +1402,6 @@ void LivingEntity::jumpFromGround()
 	if (hasEffect(MobEffect::jump))
 	{
 		yd += (getEffect(MobEffect::jump)->getAmplifier() + 1) * .1f;
-	}
-	if (isSprinting())
-	{
-		float rr = yRot * Mth::RAD_TO_GRAD;
-
-		xd -= Mth::sin(rr) * 0.2f;
-		zd += Mth::cos(rr) * 0.2f;
 	}
 	this->hasImpulse = true;
 
@@ -1728,14 +1723,14 @@ float LivingEntity::tickHeadTurn(float yBodyRotT, float walkSpeed)
 
 void LivingEntity::aiStep()
 {
-	if (!g_sprintCheat)
+    /* if (!g_sprintCheat)
 	{
 		AttributeInstance *speed = getAttribute(SharedMonsterAttributes::MOVEMENT_SPEED);
 		if (speed->getModifier(eModifierId_MOB_SPRINTING) != nullptr)
 		{
 			speed->removeModifier (eModifierId_MOB_SPRINTING);
 		}
-	}
+	} */
 	if (noJumpDelay > 0) noJumpDelay--;
 	if (lSteps > 0)
 	{

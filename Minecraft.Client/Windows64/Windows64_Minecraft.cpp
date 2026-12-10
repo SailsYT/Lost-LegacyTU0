@@ -56,7 +56,6 @@
 bool g_bVSync = true;                 
 
 bool g_superJump = false;
-bool g_sprintCheat = false;
 bool g_lilJump = false;
 bool g_Soup = false;
 bool g_Woody = false;
@@ -588,12 +587,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 				g_superJump = !g_superJump;
 				g_cheatSnd = g_superJump ? 1.0f : 0.7f; // Sails: this will play sound when cheat is active, higher pitch = higher number, lower pitch = lower number 
 				if (g_superJump) g_lilJump = false;
-				g_cheatBuf.clear();
-			}
-			else if (Bufendswith(g_cheatBuf, "sp33d"))
-			{
-				g_sprintCheat = !g_sprintCheat;
-				g_cheatSnd = g_sprintCheat ? 1.2f : 0.65f;
 				g_cheatBuf.clear();
 			}
 			else if (Bufendswith(g_cheatBuf, "liljump"))

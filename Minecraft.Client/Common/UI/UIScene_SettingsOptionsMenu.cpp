@@ -40,7 +40,7 @@ UIScene_SettingsOptionsMenu::UIScene_SettingsOptionsMenu(int iPad, void *initDat
 	m_checkboxShowTooltips.init(IDS_IN_GAME_TOOLTIPS,eControl_ShowTooltips,(app.GetGameSettings(m_iPad,eGameSetting_Tooltips)!=0));
 	m_checkboxInGameGamertags.init(IDS_IN_GAME_GAMERTAGS,eControl_InGameGamertags,(app.GetGameSettings(m_iPad,eGameSetting_GamertagsVisible)!=0));
 
-	#ifdef _WINDOWS64
+	#ifdef _WINDOWS64 // sails: added for toggle sprint checkbox
     m_checkboxSprint.init(L"Allow Sprinting", eControl_Sprint, g_Sprint);
 	#endif
 
