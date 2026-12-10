@@ -38,7 +38,6 @@ const double LivingEntity::MIN_MOVEMENT_DISTANCE = 0.005;
 AttributeModifier *LivingEntity::SPEED_MODIFIER_SPRINTING = (new AttributeModifier(eModifierId_MOB_SPRINTING, 0.3f, AttributeModifier::OPERATION_MULTIPLY_TOTAL))->setSerialize(false);
 
 extern bool g_superJump;
-extern bool g_sprintCheat;
 extern bool g_lilJump;
 
 void LivingEntity::_init()
@@ -1299,7 +1298,6 @@ MobType LivingEntity::getMobType()
 // 4J code scares me
 void LivingEntity::setSprinting(bool value)
 {
-	if (!value && isSprinting())
 	Entity::setSprinting(value);
 
 	AttributeInstance *speed = getAttribute(SharedMonsterAttributes::MOVEMENT_SPEED);

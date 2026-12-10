@@ -225,12 +225,14 @@ void LocalPlayer::aiStep()
 	// 4J-PB - make it a localplayer
 	input->tick( this );
 
+	// sails: added for sprinting checkbox
 	#ifdef _WINDOWS64
     const bool Sprint = g_Sprint;
 	#else
 	const bool Sprint = true;
 	#endif 
 
+	// sails: disable the sprint if the checkbox isnt checked
 	if (!Sprint)
 	{
         sprintTriggerTime = 0;
