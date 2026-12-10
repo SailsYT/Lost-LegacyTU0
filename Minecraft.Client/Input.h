@@ -1,6 +1,7 @@
 #pragma once
 #ifdef _WINDOWS64
 extern bool g_Sprint;
+void SaveSprintOption();
 #endif
 
 class Player;

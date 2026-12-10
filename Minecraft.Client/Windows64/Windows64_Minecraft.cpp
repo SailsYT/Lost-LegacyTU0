@@ -54,6 +54,7 @@
 #include "DisplayOptions.h" // Sails: added for fullscreen/vsync
 
 bool g_bVSync = true;                 
+extern bool g_Sprint;
 
 bool g_superJump = false;
 bool g_lilJump = false;
@@ -181,8 +182,14 @@ static void SaveFullscreenOption(bool fullscreen)
 	{
 		fprintf(f, "fullscreen=%d\n", fullscreen ? 1 : 0);
         fprintf(f, "vsync=%d\n", g_bVSync ? 1 : 0);
+        fprintf(f, "sprint=%d\n", g_Sprint ? 1 : 0);
 		fclose(f);
 	}
+}
+
+void SaveSprintOption()
+{
+    SaveFullscreenOption(g_isFullscreen);
 }
 
 static bool LoadFullscreenOption()
@@ -206,6 +213,10 @@ static bool LoadFullscreenOption()
 			else if (sscanf_s(line, "vsync=%d", &val) == 1)
 			{
                 g_bVSync = (val != 0);
+			}
+			else if (sscanf_s(line, "sprint=%d", &val) == 1)
+			{
+                g_Sprint = (val != 0);
 			}
 		}
 		fclose(f);

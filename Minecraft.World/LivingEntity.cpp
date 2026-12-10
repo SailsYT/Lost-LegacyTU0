@@ -1401,6 +1401,8 @@ void LivingEntity::jumpFromGround()
 	{
 		yd += (getEffect(MobEffect::jump)->getAmplifier() + 1) * .1f;
 	}
+	// sails: this fixes sprint jumping when the checkbox is ticked
+	// if you delete these 7 lines it fucks the players momentum :sob:
     if (isSprinting())
     {
         float rr = yRot * Mth::RAD_TO_GRAD;

@@ -430,6 +430,7 @@ void UIScene_SettingsOptionsMenu::setGameSettings()
 
 	#ifdef _WINDOWS64
     g_Sprint = m_checkboxSprint.IsChecked();
+    SaveSprintOption();
 	#endif
 
 	// the mashup option will only be shown if some worlds have been previously hidden
