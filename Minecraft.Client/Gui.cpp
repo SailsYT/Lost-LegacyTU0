@@ -707,7 +707,8 @@ void Gui::render(float a, bool mouseFree, int xMouse, int yMouse)
                 const int airY = heartY - 9;
 
 				// health bar
-                const int health = minecraft->player->getHealth();
+				// updated cos the health bar showed no hearts :sob:
+                const int health = static_cast<int>(ceil(minecraft->player->getHealth()));
                 const int lastHealth = minecraft->player->lastHealth;
 
 				bool blink = minecraft->player->invulnerableTime / 3 % 2 == 1;

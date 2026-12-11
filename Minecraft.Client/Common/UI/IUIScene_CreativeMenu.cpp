@@ -183,26 +183,10 @@ void IUIScene_CreativeMenu::staticCtor()
 		ITEM(Item::record_01_Id)
 		ITEM(Item::record_02_Id)
 
-
-#ifndef _CONTENT_PACKAGE
-	DEF(eCreativeInventory_ArtToolsMisc)
-		if(app.DebugSettingsOn())
-		{
-			ITEM_AUX(Item::spawnEgg_Id, 100 | ((EntityHorse::TYPE_SKELETON + 1) << 12)); // Skeleton
-			ITEM_AUX(Item::spawnEgg_Id, 100 | ((EntityHorse::TYPE_UNDEAD + 1) << 12)); // Zombie
-			ITEM_AUX(Item::spawnEgg_Id,  98 | ((Ocelot::TYPE_BLACK + 1) << 12));
-			ITEM_AUX(Item::spawnEgg_Id,  98 | ((Ocelot::TYPE_RED + 1) << 12));
-			ITEM_AUX(Item::spawnEgg_Id,  98 | ((Ocelot::TYPE_SIAMESE + 1) << 12));
-			ITEM_AUX(Item::spawnEgg_Id,  52 | (2 << 12)); // Spider-Jockey
-			ITEM_AUX(Item::spawnEgg_Id,  63); // Enderdragon
-		}
-#endif
-
 	// Food
 	DEF(eCreativeInventory_Food)
 		ITEM(Item::apple_Id)
 		ITEM(Item::apple_gold_Id)
-		ITEM_AUX(Item::apple_gold_Id,1) // Enchanted
 		ITEM(Item::mushroomStew_Id)
 		ITEM(Item::bread_Id)
 		ITEM(Item::cake_Id)

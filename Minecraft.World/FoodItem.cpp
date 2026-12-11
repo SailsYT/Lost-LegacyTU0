@@ -35,10 +35,16 @@ FoodItem::FoodItem(int id, int nutrition, bool isMeat)
 
 shared_ptr<ItemInstance> FoodItem::useTimeDepleted(shared_ptr<ItemInstance> instance, Level *level, shared_ptr<Player> player)
 {
-	instance->count--;
-	player->getFoodData()->eat(this);
-	// 4J - new sound brought forward from 1.2.3
-	level->playEntitySound(player, eSoundType_RANDOM_BURP, 0.5f, level->random->nextFloat() * 0.1f + 0.9f);
+	// sails: eat to heal
+	// do not eat if we're in creative
+	// like... u can, but whats the point?
+	if (!player->abilities.instabuild)
+	{
+        instance->count--;
+        player->heal(getNutrition());
+	}
+
+	// yes i removed the burp
 
 	addEatEffect(instance, level, player);
 
@@ -66,20 +72,9 @@ UseAnim FoodItem::getUseAnimation(shared_ptr<ItemInstance> itemInstance)
 
 shared_ptr<ItemInstance> FoodItem::use(shared_ptr<ItemInstance> instance, Level *level, shared_ptr<Player> player)
 {
-	if (player->canEat(canAlwaysEat))
-	{
-		player->startUsingItem(instance, getUseDuration(instance));
-	}
-
-	// 4J : WESTY : Other award ... eating cooked pork chop.
-	// 4J-JEV: This is just for an avatar award on the xbox.
-#ifdef _XBOX 
-	if ( instance->getItem() == Item::porkChop_cooked )
-	{
-		player->awardStat(GenericStats::eatPorkChop(),GenericStats::param_eatPorkChop());
-	}
-#endif
-
+	// sails: eat to heal
+	// removes the eating animation so that you eat instantly 
+    useTimeDepleted(instance, level, player);
 	return instance;
 }
 
