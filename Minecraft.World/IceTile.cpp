@@ -25,7 +25,6 @@ bool IceTile::shouldRenderFace(LevelSource *level, int x, int y, int z, int face
 void IceTile::playerDestroy(Level *level, shared_ptr<Player> player, int x, int y, int z, int data)
 {
 	player->awardStat(GenericStats::blocksMined(id), GenericStats::param_blocksMined(id,data,1) );
-	player->causeFoodExhaustion(FoodConstants::EXHAUSTION_MINE);
 
 	if (isSilkTouchable() && EnchantmentHelper::hasSilkTouch(player))
 	{

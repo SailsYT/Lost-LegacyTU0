@@ -1225,7 +1225,6 @@ void Tile::playerDestroy(Level *level, shared_ptr<Player> player, int x, int y, 
 			);
 	}
 	player->awardStat(GenericStats::totalBlocksMined(), GenericStats::param_noArgs());	// 4J : WESTY : Added for other award.
-	player->causeFoodExhaustion(FoodConstants::EXHAUSTION_MINE);
 
 	if( id == Tile::treeTrunk_Id )
 		player->awardStat(GenericStats::mineWood(), GenericStats::param_noArgs());

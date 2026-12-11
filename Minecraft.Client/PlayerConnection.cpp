@@ -330,12 +330,6 @@ void PlayerConnection::handleMovePlayer(shared_ptr<MovePlayerPacket> packet)
 		float r = 1 / 16.0f;
 		bool oldOk = level->getCubes(player, player->bb->copy()->shrink(r, r, r))->empty();
 
-		if (player->onGround && !packet->onGround && yDist > 0)
-		{
-			// assume the player made a jump
-			player->causeFoodExhaustion(FoodConstants::EXHAUSTION_JUMP);
-		}
-
 		player->move(xDist, yDist, zDist);
 
 		// 4J Stu - It is possible that we are no longer synched (eg By moving into an End Portal), so we should stop any further movement based on this packet

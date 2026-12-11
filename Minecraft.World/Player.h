@@ -347,7 +347,6 @@ public:
 	virtual void increaseXp(int i);
 	virtual void giveExperienceLevels(int amount);
 	int getXpNeededForNextLevel();
-	void causeFoodExhaustion(float amount);
 	FoodData *getFoodData();
 	bool canEat(bool magicalItem);
 	bool isHurt();

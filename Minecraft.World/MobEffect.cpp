@@ -146,12 +146,6 @@ void MobEffect::applyEffectTick(shared_ptr<LivingEntity> mob, int amplification)
 	{
 		mob->hurt(DamageSource::wither, 1);
 	}
-	else if ( (id == hunger->id) && mob->instanceof(eTYPE_PLAYER) )
-	{
-		// every tick, cause the same amount of exhaustion as when removing
-		// a block, times amplification
-		dynamic_pointer_cast<Player>(mob)->causeFoodExhaustion(FoodConstants::EXHAUSTION_MINE * (amplification + 1));
-	}
 	else if ( (id == saturation->id) && mob->instanceof(eTYPE_PLAYER) )
 	{
 		if (!mob->level->isClientSide)

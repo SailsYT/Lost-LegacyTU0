@@ -1477,7 +1477,6 @@ void Player::actuallyHurt(DamageSource *source, float dmg)
 	setAbsorptionAmount(getAbsorptionAmount() - (originalDamage - dmg));
 	if (dmg == 0) return;
 
-	causeFoodExhaustion(source->getFoodExhaustion());
 	float oldHealth = getHealth();
 	setHealth(getHealth() - dmg);
 	getCombatTracker()->recordDamage(source, oldHealth, dmg);
@@ -1717,8 +1716,6 @@ void Player::attack(shared_ptr<Entity> entity)
 				entity->clearFire();
 			}
 		}
-
-		causeFoodExhaustion(FoodConstants::EXHAUSTION_ATTACK);
 	}
 
 	// if (SharedConstants::INGAME_DEBUG_OUTPUT)
@@ -2101,24 +2098,10 @@ void Player::awardStat(Stat *stat, byteArray paramBlob)
 	}
 }
 
-
 void Player::jumpFromGround()
 {
 	LivingEntity::jumpFromGround();
-
-	// 4J Stu - This seems to have been missed from 1.7.3, but do we care?
-	//awardStat(Stats::jump, 1);
-
-	if (isSprinting())
-	{
-		causeFoodExhaustion(FoodConstants::EXHAUSTION_SPRINT_JUMP);
-	}
-	else
-	{
-		causeFoodExhaustion(FoodConstants::EXHAUSTION_JUMP);
-	}
 }
-
 
 void Player::travel(float xa, float ya)
 {
@@ -2156,11 +2139,6 @@ void Player::checkMovementStatistiscs(double dx, double dy, double dz)
 	if (isUnderLiquid(Material::water))
 	{
 		int distance = static_cast<int>(Math::round(sqrt(dx * dx + dy * dy + dz * dz) * 100.0f));
-		if (distance > 0)
-		{
-			//awardStat(Stats::diveOneCm, distance);
-			causeFoodExhaustion(FoodConstants::EXHAUSTION_SWIM * distance * .01f);
-		}
 	}
 	else if (isInWater())
 	{
@@ -2174,7 +2152,6 @@ void Player::checkMovementStatistiscs(double dx, double dy, double dz)
 				distanceSwim -= newDistance;
 				awardStat( GenericStats::swimOneM(), GenericStats::param_swim(newDistance/100) );
 			}
-			causeFoodExhaustion(FoodConstants::EXHAUSTION_SWIM * horizontalDistance * .01f);
 		}
 	}
 	else if (onLadder())
@@ -2202,18 +2179,9 @@ void Player::checkMovementStatistiscs(double dx, double dy, double dz)
 				distanceWalk -= newDistance;
 				awardStat( GenericStats::walkOneM(), GenericStats::param_walk(newDistance/100) );
 			}
-			if (isSprinting())
-			{
-				causeFoodExhaustion(FoodConstants::EXHAUSTION_SPRINT * horizontalDistance * .01f);
-			}
-			else
-			{
-				causeFoodExhaustion(FoodConstants::EXHAUSTION_WALK * horizontalDistance * .01f);
-			}
 		}
 	}
 }
-
 
 void Player::checkRidingStatistiscs(double dx, double dy, double dz)
 {
@@ -2461,20 +2429,6 @@ int Player::getXpNeededForNextLevel()
 *            20 will guarantee that at least 1, and at most 4, food points
 *            are deducted). See FoodConstants for cost suggestions.
 */
-void Player::causeFoodExhaustion(float amount)
-{
-	if( isAllowedToIgnoreExhaustion() || ( isAllowedToFly() && abilities.flying) ) return;
-	if (abilities.invulnerable || hasInvulnerablePrivilege() ) return;
-
-	// 4J Stu - Added 1.8.2 bug fix (TU6) - If players cannot eat, then their food bar should not decrease due to exhaustion
-	if(app.GetGameHostOption(eGameHostOption_TrustPlayers) == 0 && getPlayerGamePrivilege(Player::ePlayerGamePrivilege_CannotBuild) != 0) return;
-
-	if (!level->isClientSide)
-	{
-		foodData.addExhaustion(amount);
-	}
-}
-
 FoodData *Player::getFoodData()
 {
 	return &foodData;
