@@ -2818,18 +2818,6 @@ void Minecraft::tick(bool bFirst, bool bUpdateTextures)
 							{
 								*piAction=IDS_TOOLTIPS_MINE;
 							}
-							else
-							{
-								if (player->getFoodData()->needsFood() ) // 4J-JEV: Changed from healthto hunger.
-								{
-									*piAction=IDS_TOOLTIPS_EAT;
-									*piUse=IDS_TOOLTIPS_EAT;
-								}
-								else
-								{
-									*piAction=IDS_TOOLTIPS_MINE;
-								}
-							}
 							break;
 
 						case Tile::jukebox_Id:

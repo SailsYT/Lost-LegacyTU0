@@ -146,13 +146,6 @@ void MobEffect::applyEffectTick(shared_ptr<LivingEntity> mob, int amplification)
 	{
 		mob->hurt(DamageSource::wither, 1);
 	}
-	else if ( (id == saturation->id) && mob->instanceof(eTYPE_PLAYER) )
-	{
-		if (!mob->level->isClientSide)
-		{
-			dynamic_pointer_cast<Player>(mob)->getFoodData()->eat(amplification + 1, FoodConstants::FOOD_SATURATION_MAX);
-		}
-	}
 	else if ((id == heal->id && !mob->isInvertedHealAndHarm()) || (id == harm->id && mob->isInvertedHealAndHarm()))
 	{
 		mob->heal(max(4 << amplification, 0));

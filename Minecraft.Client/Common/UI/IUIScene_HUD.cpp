@@ -233,17 +233,6 @@ void IUIScene_HUD::renderPlayerHealth()
 		ShowHorseHealth(false);
 		m_horseHealth = 0;
 
-		// Update food
-		//bool foodBlink = false;
-		FoodData *foodData = pMinecraft->localplayers[iPad]->getFoodData();
-		int food = foodData->getFoodLevel();
-		int oldFood = foodData->getLastFoodLevel();
-		bool hasHungerEffect = pMinecraft->localplayers[iPad]->hasEffect(MobEffect::hunger);
-		int saturationLevel = pMinecraft->localplayers[iPad]->getFoodData()->getSaturationLevel();
-
-		SetFood(food, oldFood, hasHungerEffect);
-		SetFoodSaturationLevel(saturationLevel);
-
 		// Update air
 		if (pMinecraft->localplayers[iPad]->isUnderLiquid(Material::water))
 		{
