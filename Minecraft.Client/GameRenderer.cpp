@@ -828,12 +828,10 @@ void GameRenderer::turnOnLightLayer(double alpha)
 	}
 #endif
 	RenderManager.TextureBindVertex(getLightTexture(mc->player->GetXboxPad(), mc->level));
-#if 0
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
-#endif
 }
 
 // 4J - change brought forward from 1.8.2
@@ -860,47 +858,51 @@ void GameRenderer::updateLightTexture(float a)
 
         Level *level = player->level;
 
-        const float skyDarken1 = level->getSkyDarken(1.0f);
+
+	// Aron - I didn't wanna use Grayscale because theres no difference between RGB, and Grayscale rendering in this 4J Studios Game render pipeline.
+     const float skyDarken1 = level->getSkyDarken(1.0f);
         for (int i = 0; i < 256; i++)
         {
+			// Brought back ambient floor lighting, cause earlier i removed it, removing it makes torches light a bit darker and more moody. And i found out that the ambient floor lighting is actually a thing in TU1.
             const float darken = skyDarken1 * 0.95f + 0.05f;
             float sky = level->dimension->brightnessRamp[i / 16] * darken;
-            const float block = level->dimension->brightnessRamp[i % 16] * (blr * 0.1f + 1.5f);
+            const float block = (level->dimension->brightnessRamp[i % 16] - level->dimension->brightnessRamp[0]) / (0.88f - level->dimension->brightnessRamp[0]);
 
             if (level->skyFlashTime > 0)
             {
-                sky = level->dimension->brightnessRamp[i / 16];
+                sky = (level->dimension->brightnessRamp[i / 16] - level->dimension->brightnessRamp[0]) / (1.0f - level->dimension->brightnessRamp[0]);
             }
 
-            const float rs = sky * (skyDarken1 * 0.65f + 0.35f);
-            const float gs = sky * (skyDarken1 * 0.65f + 0.35f);
-            const float bs = sky;
+			sky *= powf(skyDarken1, 1.03f); // Made nights darker, to match title update 1. If too dark, decrease it between 0.95f - 1.35f.
 
-            const float rb = block;
-            const float gb = block * ((block * 0.6f + 0.4f) * 0.6f + 0.4f);
-            const float bb = block * ((block * block) * 0.6f + 0.4f);
+            // Skylight tint for softer, blue shade. maybe if it happens you can make it darker.
+            float skyBlue = 1.0f - sky;
+            float rs = sky * (1.0f - 0.45f * skyBlue);
+            float gs = sky * (1.0f - 0.30f * skyBlue);
+            float bs = sky * (1.0f + 0.10f * skyBlue);
 
-            float _r = (rs + rb);
-            float _g = (gs + gb);
-            float _b = (bs + bb);
+            // Torch edges are blue, so we don't need skylight for underground  blue tinted shadows.
+            float blockEdge = powf(1.0f - block, 2.58f);
+            float rb = block * (1.0f - 0.45f * blockEdge);
+            float gb = block * (1.0f - 0.32f * blockEdge);
+            float bb = block * (0.924f + 0.9f * blockEdge); // Aron - block edge distance of how white will be the inner core of the torch. INCREASING IT WILL MAKE THE TORCHES INNER CORE TOO WHITE. Exact values for tu1 match, after 0.10f its bad.
 
-            _r = _r * 0.96f + 0.03f;
-            _g = _g * 0.96f + 0.03f;
-            _b = _b * 0.96f + 0.03f;
+            // Pre-1.8 MAX blend: torch core breaks apart blue skylight shadows, while edges stay blue.
+            float _r = fmax(rs, rb);
+            float _g = fmax(gs, gb);
+            float _b = fmax(bs, bb);
 
-            if (darkenWorldAmount > 0)
-            {
-                const float amount = darkenWorldAmountO + (darkenWorldAmount - darkenWorldAmountO) * a;
-                _r = _r * (1.0f - amount) + (_r * 0.7f) * amount;
-                _g = _g * (1.0f - amount) + (_g * 0.6f) * amount;
-                _b = _b * (1.0f - amount) + (_b * 0.6f) * amount;
-            }
+			// Steep contrast curve so dark corners and caves drop into deep black
+            _r = powf(_r, 0.90f);
+            _g = powf(_g, 0.90f);
+            _b = powf(_b, 0.90f);
+
 
             if (level->dimension->id == 1)
             {
-                _r = (0.22f + rb * 0.75f);
-                _g = (0.28f + gb * 0.75f);
-                _b = (0.25f + bb * 0.75f);
+                _r = (0.22f + block * 0.75f);
+                _g = (0.28f + block * 0.75f);
+                _b = (0.25f + block * 0.75f);
             }
 
             if (player->hasEffect(MobEffect::nightVision))

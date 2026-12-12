@@ -969,217 +969,247 @@ void LevelRenderer::tick()
 
 void LevelRenderer::renderSky(float alpha)
 {
-	if (mc->level->dimension->id == 1)
-	{
-		glDisable(GL_FOG);
-		glDisable(GL_ALPHA_TEST);
-		glEnable(GL_BLEND);
-		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-		Lighting::turnOff();
+    if (mc->level->dimension->id == 1)
+    {
+        glDisable(GL_FOG);
+        glDisable(GL_ALPHA_TEST);
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        Lighting::turnOff();
 
+        glDepthMask(false);
+        textures->bindTexture(&END_SKY_LOCATION); // 4J was L"/1_2_2/misc/tunnel.png"
+        Tesselator *t = Tesselator::getInstance();
+        t->setMipmapEnable(false);
+        for (int i = 0; i < 6; i++)
+        {
+            glPushMatrix();
+            if (i == 1)
+            {
+                glRotatef(90, 1, 0, 0);
+            }
+            if (i == 2)
+            {
+                glRotatef(-90, 1, 0, 0);
+            }
+            if (i == 3)
+            {
+                glRotatef(180, 1, 0, 0);
+            }
+            if (i == 4)
+            {
+                glRotatef(90, 0, 0, 1);
+            }
+            if (i == 5)
+            {
+                glRotatef(-90, 0, 0, 1);
+            }
+            t->begin();
+            t->color(0x282828);
+            t->vertexUV(-100, -100, -100, 0, 0);
+            t->vertexUV(-100, -100, +100, 0, 16);
+            t->vertexUV(+100, -100, +100, 16, 16);
+            t->vertexUV(+100, -100, -100, 16, 0);
+            t->end();
+            glPopMatrix();
+        }
+        t->setMipmapEnable(true);
+        glDepthMask(true);
+        glEnable(GL_TEXTURE_2D);
+        glEnable(GL_ALPHA_TEST);
 
-		glDepthMask(false);
-		textures->bindTexture(&END_SKY_LOCATION); // 4J was L"/1_2_2/misc/tunnel.png"
-		Tesselator *t = Tesselator::getInstance();
-		t->setMipmapEnable(false);
-		for (int i = 0; i < 6; i++)
-		{
-			glPushMatrix();
-			if (i == 1) glRotatef(90, 1, 0, 0);
-			if (i == 2) glRotatef(-90, 1, 0, 0);
-			if (i == 3) glRotatef(180, 1, 0, 0);
-			if (i == 4) glRotatef(90, 0, 0, 1);
-			if (i == 5) glRotatef(-90, 0, 0, 1);
-			t->begin();
-			t->color(0x282828);
-			t->vertexUV(-100, -100, -100, 0, 0);
-			t->vertexUV(-100, -100, +100, 0, 16);
-			t->vertexUV(+100, -100, +100, 16, 16);
-			t->vertexUV(+100, -100, -100, 16, 0);
-			t->end();
-			glPopMatrix();
-		}
-		t->setMipmapEnable(true);
-		glDepthMask(true);
-		glEnable(GL_TEXTURE_2D);
-		glEnable(GL_ALPHA_TEST);
+        return;
+    }
 
-		return;
-	}
+    if (!mc->level->dimension->isNaturalDimension())
+    {
+        return;
+    }
 
-	if (!mc->level->dimension->isNaturalDimension()) return;
+    glDisable(GL_TEXTURE_2D);
 
-	glDisable(GL_TEXTURE_2D);
+    int playerIndex = mc->player->GetXboxPad();
+    Vec3 *sc = level[playerIndex]->getSkyColor(mc->cameraTargetPlayer, alpha);
+    float sr = static_cast<float>(sc->x);
+    float sg = static_cast<float>(sc->y);
+    float sb = static_cast<float>(sc->z);
 
-	int playerIndex = mc->player->GetXboxPad();
-	Vec3 *sc = level[playerIndex]->getSkyColor(mc->cameraTargetPlayer, alpha);
-	float sr = static_cast<float>(sc->x);
-	float sg = static_cast<float>(sc->y);
-	float sb = static_cast<float>(sc->z);
+// Here's the change, originally tu0 didn't have this thing in the code, just this activated in specific biomes.
+    float timeOfDay = level[playerIndex]->getTimeOfDay(alpha);
+    float blend = 0.0f;
 
-        float timeOfDay = level[playerIndex]->getTimeOfDay(alpha);
-        float blend = 0.0f;
+    if (timeOfDay >= 0.9167f || timeOfDay <= 0.2083f)
+    {
+        blend = 1.0f;
+    }
+    else if (timeOfDay >= 0.8959f && timeOfDay < 0.9167f)
+    {
+        blend = (timeOfDay - 0.8959f) / 0.0208f;
+    }
+    else if (timeOfDay > 0.2083f && timeOfDay <= 0.2291f)
+    {
+        blend = 1.0f - ((timeOfDay - 0.2083f) / 0.0208f);
+    }
 
-        if (timeOfDay >= 0.9167f || timeOfDay <= 0.2083f) {
-          blend = 1.0f;
-      } else if (timeOfDay >= 0.8959f && timeOfDay < 0.9167f) {
-          blend = (timeOfDay - 0.8959f) / 0.0208f;
-      } else if (timeOfDay > 0.2083f && timeOfDay <= 0.2291f) {
-          blend = 1.0f - ((timeOfDay - 0.2083f) / 0.0208f);
-      }
+    sr = sr * (1.0f - blend) + (0.5490f * blend);
+    sg = sg * (1.0f - blend) + (0.5333f * blend); //Aron - Blends these colors into the sky at the given tick, * blend is for the blend, not a sudden change, so it blends into the sky gradually.
+    sb = sb * (1.0f - blend) + (0.9725f * blend);
 
-            sr = sr * (1.0f - blend) + (0.5490f * blend);
-            sg = sg * (1.0f - blend) + (0.5333f * blend);
-            sb = sb * (1.0f - blend) + (0.9725f * blend);
+    float factor = 1.0f + (0.15f * blend); //Aron - Additional brightness factor that blends with colors and makes the sky brighter at the given tick, so it not a vibrant purple.
 
-	if (mc->options->anaglyph3d)
-	{
-		float srr = (sr * 30 + sg * 59 + sb * 11) / 100;
-		float sgg = (sr * 30 + sg * 70) / (100);
-		float sbb = (sr * 30 + sb * 70) / (100);
+    sr = sr *= factor;
+    sg = sg *= factor;
+    sb = sb *= factor;
 
-		sr = srr;
-		sg = sgg;
-		sb = sbb;
-	}
+    if (mc->options->anaglyph3d)
+    {
+        float srr = (sr * 30 + sg * 59 + sb * 11) / 100;
+        float sgg = (sr * 30 + sg * 70) / (100);
+        float sbb = (sr * 30 + sb * 70) / (100);
 
-	glColor3f(sr, sg, sb);
+        sr = srr;
+        sg = sgg;
+        sb = sbb;
+    }
 
-	Tesselator *t = Tesselator::getInstance();
+    glColor3f(sr, sg, sb);
 
-	glDepthMask(false);
+    Tesselator *t = Tesselator::getInstance();
 
-#ifdef __PSVITA__
-	// AP - alpha cut out is expensive on vita.
-	glDisable(GL_ALPHA_TEST);
-#endif
-
-	glEnable(GL_FOG);
-	glColor3f(sr, sg, sb);
-	glCallList(skyList);
-
-	glDisable(GL_FOG);
-	glDisable(GL_ALPHA_TEST);
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	Lighting::turnOff();
-
-	float *c = level[playerIndex]->dimension->getSunriseColor(level[playerIndex]->getTimeOfDay(alpha), alpha);
-	if (c != nullptr)
-	{
-		glDisable(GL_TEXTURE_2D);
-		glShadeModel(GL_SMOOTH);
-
-		glPushMatrix();
-		{
-			glRotatef(90, 1, 0, 0);
-			glRotatef(Mth::sin(level[playerIndex]->getSunAngle(alpha)) < 0 ? 180 : 0, 0, 0, 1);
-			glRotatef(90, 0, 0, 1);
-
-			float r = c[0];
-			float g = c[1];
-			float b = c[2];
-			if (mc->options->anaglyph3d)
-			{
-				float srr = (r * 30 + g * 59 + b * 11) / 100;
-				float sgg = (r * 30 + g * 70) / (100);
-				float sbb = (r * 30 + b * 70) / (100);
-
-				r = srr;
-				g = sgg;
-				b = sbb;
-			}
-
-			t->begin(GL_TRIANGLE_FAN);
-			t->color(r, g, b, c[3]);
-
-			t->vertex(static_cast<float>(0), static_cast<float>(100), static_cast<float>(0));
-			int steps = 16;
-			t->color(c[0], c[1], c[2], 0.0f);
-			for (int i = 0; i <= steps; i++)
-			{
-				float a = i * PI * 2 / steps;
-				float _sin = Mth::sin(a);
-				float _cos = Mth::cos(a);
-				t->vertex((float)(_sin * 120), (float)( _cos * 120), (float)( -_cos * 40 * c[3]));
-			}
-			t->end();
-		}
-		glPopMatrix();
-		glShadeModel(GL_FLAT);
-	}
-
-	glEnable(GL_TEXTURE_2D);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-	glPushMatrix();
-	{
-		float rainBrightness = 1 - level[playerIndex]->getRainLevel(alpha);
-		float xp = 0;
-		float yp = 0;
-		float zp = 0;
-		glColor4f(1, 1, 1, rainBrightness);
-		glTranslatef(xp, yp, zp);
-		glRotatef(-90, 0, 1, 0);
-		glRotatef(level[playerIndex]->getTimeOfDay(alpha) * 360, 1, 0, 0);
-		float ss = 30;
-
-		MemSect(31);
-		textures->bindTexture(&SUN_LOCATION);
-		MemSect(0);
-		t->begin();
-		t->vertexUV((float)(-ss), static_cast<float>(100), (float)( -ss), static_cast<float>(0), static_cast<float>(0));
-		t->vertexUV((float)(+ss), static_cast<float>(100), (float)( -ss), static_cast<float>(1), static_cast<float>(0));
-		t->vertexUV((float)(+ss), static_cast<float>(100), (float)( +ss), static_cast<float>(1), static_cast<float>(1));
-		t->vertexUV((float)(-ss), static_cast<float>(100), (float)( +ss), static_cast<float>(0), static_cast<float>(1));
-		t->end();
-
-		ss = 20;
-		textures->bindTexture(&MOON_PHASES_LOCATION); // 4J was L"/1_2_2/terrain/moon_phases.png"
-		int phase = level[playerIndex]->getMoonPhase();
-		int u = phase % 4;
-		int v = phase / 4 % 2;
-		float u0 = (u + 0) / 4.0f;
-		float v0 = (v + 0) / 2.0f;
-		float u1 = (u + 1) / 4.0f;
-		float v1 = (v + 1) / 2.0f;
-		t->begin();
-		t->vertexUV(-ss, -100, +ss, u1, v1);
-		t->vertexUV(+ss, -100, +ss, u0, v1);
-		t->vertexUV(+ss, -100, -ss, u0, v0);
-		t->vertexUV(-ss, -100, -ss, u1, v0);
-		t->end();
-
-		glDisable(GL_TEXTURE_2D);
-		float br = level[playerIndex]->getStarBrightness(alpha) * rainBrightness;
-		if (br > 0)
-		{
-			glColor4f(br, br, br, br);
-			glCallList(starList);
-		}
-		glColor4f(1, 1, 1, 1);
-	}
-	glDisable(GL_BLEND);
-	glEnable(GL_ALPHA_TEST);
-	glEnable(GL_FOG);
+    glDepthMask(false);
 
 #ifdef __PSVITA__
-	// AP - alpha cut out is expensive on vita.
-	glDisable(GL_ALPHA_TEST);
+    // AP - alpha cut out is expensive on vita.
+    glDisable(GL_ALPHA_TEST);
 #endif
 
-	glPopMatrix();
-	glDisable(GL_TEXTURE_2D);
-	glColor3f(0, 0, 0);
+    glEnable(GL_FOG);
+    glColor3f(sr, sg, sb);
+    glCallList(skyList);
 
-	double yy = mc->player->getPos(alpha)->y - level[playerIndex]->getHorizonHeight();	// 4J - getHorizonHeight moved forward from 1.2.3
-	if (yy < 0)
-	{
-		glPushMatrix();
-		glTranslatef(0, -static_cast<float>(-12), 0);
-		glCallList(darkList);
-		glPopMatrix();
+    glDisable(GL_FOG);
+    glDisable(GL_ALPHA_TEST);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    Lighting::turnOff();
 
-		// 4J - can't work out what this big black box is for. Taking it out until someone misses it... it causes a big black box to visible appear in 3rd person mode whilst under the ground.
+    float *c = level[playerIndex]->dimension->getSunriseColor(level[playerIndex]->getTimeOfDay(alpha), alpha);
+    if (c != nullptr)
+    {
+        glDisable(GL_TEXTURE_2D);
+        glShadeModel(GL_SMOOTH);
+
+        glPushMatrix();
+        {
+            glRotatef(90, 1, 0, 0);
+            glRotatef(Mth::sin(level[playerIndex]->getSunAngle(alpha)) < 0 ? 180 : 0, 0, 0, 1);
+            glRotatef(90, 0, 0, 1);
+
+            float r = c[0];
+            float g = c[1];
+            float b = c[2];
+            if (mc->options->anaglyph3d)
+            {
+                float srr = (r * 30 + g * 59 + b * 11) / 100;
+                float sgg = (r * 30 + g * 70) / (100);
+                float sbb = (r * 30 + b * 70) / (100);
+
+                r = srr;
+                g = sgg;
+                b = sbb;
+            }
+
+            t->begin(GL_TRIANGLE_FAN);
+            t->color(r, g, b, c[3]);
+
+            t->vertex(static_cast<float>(0), static_cast<float>(100), static_cast<float>(0));
+            int steps = 16;
+            t->color(c[0], c[1], c[2], 0.0f);
+            for (int i = 0; i <= steps; i++)
+            {
+                float a = i * PI * 2 / steps;
+                float _sin = Mth::sin(a);
+                float _cos = Mth::cos(a);
+                t->vertex((float)(_sin * 120), (float)(_cos * 120), (float)(-_cos * 40 * c[3]));
+            }
+            t->end();
+        }
+        glPopMatrix();
+        glShadeModel(GL_FLAT);
+    }
+
+    glEnable(GL_TEXTURE_2D);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+    glPushMatrix();
+    {
+        float rainBrightness = 1 - level[playerIndex]->getRainLevel(alpha);
+        float xp = 0;
+        float yp = 0;
+        float zp = 0;
+        glColor4f(1, 1, 1, rainBrightness);
+        glTranslatef(xp, yp, zp);
+        glRotatef(-90, 0, 1, 0);
+        glRotatef(level[playerIndex]->getTimeOfDay(alpha) * 360, 1, 0, 0);
+        float ss = 30;
+
+        MemSect(31);
+        textures->bindTexture(&SUN_LOCATION);
+        MemSect(0);
+        t->begin();
+        t->vertexUV((float)(-ss), static_cast<float>(100), (float)(-ss), static_cast<float>(0), static_cast<float>(0));
+        t->vertexUV((float)(+ss), static_cast<float>(100), (float)(-ss), static_cast<float>(1), static_cast<float>(0));
+        t->vertexUV((float)(+ss), static_cast<float>(100), (float)(+ss), static_cast<float>(1), static_cast<float>(1));
+        t->vertexUV((float)(-ss), static_cast<float>(100), (float)(+ss), static_cast<float>(0), static_cast<float>(1));
+        t->end();
+
+        ss = 20;
+        textures->bindTexture(&MOON_PHASES_LOCATION); // 4J was L"/1_2_2/terrain/moon_phases.png"
+        int phase = level[playerIndex]->getMoonPhase();
+        int u = phase % 4;
+        int v = phase / 4 % 2;
+        float u0 = (u + 0) / 4.0f;
+        float v0 = (v + 0) / 2.0f;
+        float u1 = (u + 1) / 4.0f;
+        float v1 = (v + 1) / 2.0f;
+        t->begin();
+        t->vertexUV(-ss, -100, +ss, u1, v1);
+        t->vertexUV(+ss, -100, +ss, u0, v1);
+        t->vertexUV(+ss, -100, -ss, u0, v0);
+        t->vertexUV(-ss, -100, -ss, u1, v0);
+        t->end();
+
+        glDisable(GL_TEXTURE_2D);
+        float br = level[playerIndex]->getStarBrightness(alpha) * rainBrightness;
+        if (br > 0)
+        {
+            glColor4f(br, br, br, br);
+            glCallList(starList);
+        }
+        glColor4f(1, 1, 1, 1);
+    }
+    glDisable(GL_BLEND);
+    glEnable(GL_ALPHA_TEST);
+    glEnable(GL_FOG);
+
+#ifdef __PSVITA__
+    // AP - alpha cut out is expensive on vita.
+    glDisable(GL_ALPHA_TEST);
+#endif
+
+    glPopMatrix();
+    glDisable(GL_TEXTURE_2D);
+    glColor3f(0, 0, 0);
+
+    double yy = mc->player->getPos(alpha)->y - level[playerIndex]->getHorizonHeight(); // 4J - getHorizonHeight moved forward from 1.2.3
+    if (yy < 0)
+    {
+
+        glPushMatrix();
+        glTranslatef(0, -static_cast<float>(-12), 0);
+        glCallList(darkList);
+        glPopMatrix();
+
+        // 4J - can't work out what this big black box is for. Taking it out until someone misses it... it causes a big black box to visible appear in 3rd person mode whilst under the ground.
 #if 0
 		float ss = 1;
 		float yo = -(float) (yy + 65);
@@ -1215,24 +1245,21 @@ void LevelRenderer::renderSky(float alpha)
 		t->vertex(+ss, y0, -ss);
 		t->end();
 #endif
-	}
+    }
 
-	if (level[playerIndex]->dimension->hasGround())
-	{
-		glColor3f(sr * 0.2f + 0.04f, sg * 0.2f + 0.04f, sb * 0.6f + 0.1f);
-	}
-	else
-	{
-		glColor3f(sr, sg, sb);
-	}
-	glPushMatrix();
-	glTranslatef(0, -static_cast<float>(yy - 16), 0);
-	glCallList(darkList);
-	glPopMatrix();
-	glEnable(GL_TEXTURE_2D);
+    if (level[playerIndex]->dimension->hasGround())
+    {
+        glColor3f(sr * 0.2f + 0.04f, sg * 0.2f + 0.04f, sb * 0.6f + 0.1f);
+    }
 
-	glDepthMask(true);
-}
+            glPushMatrix();
+            glTranslatef(0, -static_cast<float>(yy - 16), 0);
+            glCallList(darkList);
+            glPopMatrix();
+            glEnable(GL_TEXTURE_2D);
+
+            glDepthMask(true);
+        }
 
 void LevelRenderer::renderHaloRing(float alpha)
 {
@@ -1312,9 +1339,9 @@ void LevelRenderer::renderClouds(float alpha)
 		}
 	}
 	glDisable(GL_CULL_FACE);
-	float yOffs = static_cast<float>(mc->cameraTargetPlayer->yOld + (mc->cameraTargetPlayer->y - mc->cameraTargetPlayer->yOld) * alpha);
+    float yOffs = 40.0f;
 	int s = 32;
-	int d = 256 / s;
+	int d = 160 / s;
 	Tesselator *t = Tesselator::getInstance();
 
 	textures->bindTexture(&CLOUDS_LOCATION);
@@ -1349,7 +1376,8 @@ void LevelRenderer::renderClouds(float alpha)
 	xo -= xOffs * 2048;
 	zo -= zOffs * 2048;
 
-	float yy = (float) (level[playerIndex]->dimension->getCloudHeight() - yOffs + 0.33f);
+// 4J - clouds are set to 75.0f y above sealevel so its the classic Tu1/Beta 1.6.6 
+	float yy = 75.0f - yOffs + 0.33f;
 	float uo = static_cast<float>(xo * scale);
 	float vo = static_cast<float>(zo * scale);
 	t->begin();
@@ -1565,7 +1593,7 @@ void LevelRenderer::renderAdvancedClouds(float alpha)
 	// 4J - most of our viewports are now rendered with no clip planes but using stencilling to limit the area drawn to. Clouds have a relatively large fill area compared to
 	// the number of vertices that they have, and so enabling clipping here to try and reduce fill rate cost.
 	RenderManager.StateSetEnableViewportClipPlanes(true);
-	float yOffs = static_cast<float>(mc->cameraTargetPlayer->yOld + (mc->cameraTargetPlayer->y - mc->cameraTargetPlayer->yOld) * alpha);
+    float yOffs = static_cast<float>(mc->cameraTargetPlayer->yOld + (mc->cameraTargetPlayer->y - mc->cameraTargetPlayer->yOld) * alpha); 
 	Tesselator *t = Tesselator::getInstance();
 	int playerIndex = mc->player->GetXboxPad();
 
@@ -1585,7 +1613,7 @@ void LevelRenderer::renderAdvancedClouds(float alpha)
 	double time = (ticks + alpha);
 	double xo = (mc->cameraTargetPlayer->xo + (mc->cameraTargetPlayer->x - mc->cameraTargetPlayer->xo) * alpha + time * 0.03f) / ss;
 	double zo = (mc->cameraTargetPlayer->zo + (mc->cameraTargetPlayer->z - mc->cameraTargetPlayer->zo) * alpha) / ss + 0.33f;
-	float yy = (float) (level[playerIndex]->dimension->getCloudHeight() - yOffs + 0.33f);
+    float yy = (float)(level[playerIndex]->dimension->getCloudHeight() - yOffs + 0.33f);
 	int xOffs = Mth::floor(xo / 2048);
 	int zOffs = Mth::floor(zo / 2048);
 	xo -= xOffs * 2048;
@@ -2363,85 +2391,57 @@ void LevelRenderer::render(AABB *b)
 	t->end();
 }
 
-void LevelRenderer::setDirty(int x0, int y0, int z0, int x1, int y1, int z1, Level *level)	// 4J - added level param
+void LevelRenderer::setDirty(int x0, int y0, int z0, int x1, int y1, int z1, Level *level)
 {
-	// 4J - level is passed if this is coming from setTilesDirty, which could come from when connection is being ticked outside of normal level tick, and player won't
-	// be set up
-	if( level == nullptr ) level = this->level[mc->player->GetXboxPad()];
-	//	EnterCriticalSection(&m_csDirtyChunks);
-	int _x0 = Mth::intFloorDiv(x0, CHUNK_XZSIZE);
-	int _y0 = Mth::intFloorDiv(y0, CHUNK_SIZE);
-	int _z0 = Mth::intFloorDiv(z0, CHUNK_XZSIZE);
-	int _x1 = Mth::intFloorDiv(x1, CHUNK_XZSIZE);
-	int _y1 = Mth::intFloorDiv(y1, CHUNK_SIZE);
-	int _z1 = Mth::intFloorDiv(z1, CHUNK_XZSIZE);
+    if (level == nullptr)
+    {
+        level = this->level[mc->player->GetXboxPad()];
+    }
 
-	for (int x = _x0; x <= _x1; x++)
-	{
-		for (int y = _y0; y <= _y1; y++)
-		{
-			for (int z = _z0; z <= _z1; z++)
-			{
-				//				printf("Setting %d %d %d dirty\n",x,y,z);
-				int index = getGlobalIndexForChunk(x * 16, y * 16, z * 16, level);
-				// Rather than setting the flags directly, add any dirty chunks into a lock free stack - this avoids having to lock m_csDirtyChunks .
-				// These chunks are then added to the global flags in the render update thread.
-				// An XLockFreeQueue actually implements a queue of pointers to its templated type, and I don't want to have to go allocating ints here just to store the
-				// pointer to them in a queue. Hence actually pretending that the int Is a pointer here. Our Index has a a valid range from 0 to something quite big,
-				// but including zero. The lock free queue, since it thinks it is dealing with pointers, uses a nullptr pointer to signify that a Pop hasn't succeeded.
-				// We also want to reserve one special value (of 1 ) for use when multiple chunks not individually listed are made dirty. Therefore adding 2 to our
-				// index value here to move our valid range from 1 to something quite big + 2
-				if( index > -1 )
-				{
+    int _x0 = Mth::intFloorDiv(x0, CHUNK_XZSIZE);
+    int _y0 = Mth::intFloorDiv(y0, CHUNK_SIZE);
+    int _z0 = Mth::intFloorDiv(z0, CHUNK_XZSIZE);
+    int _x1 = Mth::intFloorDiv(x1, CHUNK_XZSIZE);
+    int _y1 = Mth::intFloorDiv(y1, CHUNK_SIZE);
+    int _z1 = Mth::intFloorDiv(z1, CHUNK_XZSIZE);
+
+    for (int x = _x0; x <= _x1; x++)
+    {
+        for (int y = _y0; y <= _y1; y++)
+        {
+            for (int z = _z0; z <= _z1; z++)
+            {
+                int index = getGlobalIndexForChunk(x * 16, y * 16, z * 16, level);
+                if (index > -1)
+                {
 #ifdef _CRITICAL_CHUNKS
-					index += 2;
-
-					// AP - by the time we reach this function the area passed in has a 1 block border added to it to make sure geometry and lighting is updated correctly.
-					// Some of those blocks will only need lighting updated so it is acceptable to not have those blocks grouped in the deferral system as the mismatch
-					// will hardly be noticable. The blocks that need geometry updated will be adjacent to the original, non-bordered area.
-					// This bit of code will mark a chunk as 'non-critical' if all of the blocks inside it are NOT adjacent to the original area. This has the greatest effect
-					// when digging a single block. Only 6 of the blocks out of the possible 26 are actually adjacent to the original block. The other 20 only need lighting updated.
-					// Note I have noticed a new side effect of this system where it's possible to see into the sides of water but this is acceptable compared to seeing through
-					// the entire landscape.
-					// is the left or right most block just inside this chunk
-					if( ((x0 & 15) == 15 && x == _x0) || ((x1 & 15) == 0 && x == _x1) )
-					{
-						// is the front, back, top or bottom most block just inside this chunk
-						if( ((z0 & 15) == 15 && z == _z0) || ((z1 & 15) == 0 && z == _z1) ||
-							((y0 & 15) == 15 && y == _y0) || ((y1 & 15) == 0 && y == _y1))
-						{
-							index |= 0x10000000;
-						}
-					}
-					else
-					{
-						// is the front or back most block just inside this chunk
-						if( ((z0 & 15) == 15 && z == _z0) || ((z1 & 15) == 0 && z == _z1) )
-						{
-							// is the top or bottom most block just inside this chunk
-							if( ((y0 & 15) == 15 && y == _y0) || ((y1 & 15) == 0 && y == _y1))
-							{
-								index |= 0x10000000;
-							}
-						}
-					}
-
-					dirtyChunksLockFreeStack.Push((int *)(index));
+                    index += 2;
+                    if (((x0 & 15) == 15 && x == _x0) || ((x1 & 15) == 0 && x == _x1))
+                    {
+                        if (((z0 & 15) == 15 && z == _z0) || ((z1 & 15) == 0 && z == _z1) ||
+                            ((y0 & 15) == 15 && y == _y0) || ((y1 & 15) == 0 && y == _y1))
+                        {
+                            index |= 0x10000000;
+                        }
+                    }
+                    else
+                    {
+                        if (((z0 & 15) == 15 && z == _z0) || ((z1 & 15) == 0 && z == _z1))
+                        {
+                            if (((y0 & 15) == 15 && y == _y0) || ((y1 & 15) == 0 && y == _y1))
+                            {
+                                index |= 0x10000000;
+                            }
+                        }
+                    }
+                    dirtyChunksLockFreeStack.Push((int *)(index));
 #else
-					dirtyChunksLockFreeStack.Push((int *)(index + 2));
+                    dirtyChunksLockFreeStack.Push((int *)(index + 2));
 #endif
-
-#ifdef _XBOX
-					PIXSetMarker(0,"Setting chunk %d %d %d dirty",x * 16,y * 16,z * 16);
-#else
-					PIXSetMarkerDeprecated(0,"Setting chunk %d %d %d dirty",x * 16,y * 16,z * 16);
-#endif
-				}
-				//				setGlobalChunkFlag(x * 16, y * 16, z * 16, level, CHUNK_FLAG_DIRTY);
-			}
-		}
-	}
-	//	LeaveCriticalSection(&m_csDirtyChunks);
+                }
+            }
+        }
+    }
 }
 
 void LevelRenderer::tileChanged(int x, int y, int z)

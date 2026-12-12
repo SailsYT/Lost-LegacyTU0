@@ -190,7 +190,7 @@ Dimension *Dimension::getNew(int id)
 
 float Dimension::getCloudHeight()
 {
-	return static_cast<float>(Level::genDepth);
+    return 108.0f; // Aron - made clouds y = 108.0f so it matches the old pre beta 1.8/Tu0 cloud height.
 }
 
 bool Dimension::hasGround()
