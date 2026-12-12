@@ -36,18 +36,20 @@ namespace
 	}
 }
 
+// Sails: fuck off 32 render distance you laggy piece of shit
+// who even wants to see an entire world anyways i might even limit ts to 12 chunks
 int UIScene_SettingsGraphicsMenu::LevelToDistance(int level)
 {
-	static const int table[6] = {2,4,8,16,32,64};
+	static const int table[4] = {2,4,8,16};
 	if(level < 0) level = 0;
-	if(level > 5) level = 5;
+	if(level > 3) level = 3;
 	return table[level];
 }
 
 int UIScene_SettingsGraphicsMenu::DistanceToLevel(int dist)
 {
-    static const int table[6] = {2,4,8,16,32,64};
-    for(int i = 0; i < 6; i++){
+    static const int table[4] = {2,4,8,16};
+    for(int i = 0; i < 4; i++){
         if(table[i] == dist)
             return i;
     }
@@ -68,14 +70,14 @@ UIScene_SettingsGraphicsMenu::UIScene_SettingsGraphicsMenu(int iPad, void *initD
 
 #ifdef _WINDOWS64
     m_checkboxFullscreen.init(L"Fullscreen", eControl_Fullscreen, IsFullscreenEnabled());
-
     m_checkboxVSync.init(L"VSync", eControl_VSync, IsVSyncEnabled());
 #endif
 
 	WCHAR TempString[256];
 
 	swprintf(TempString, 256, L"Render Distance: %d",app.GetGameSettings(m_iPad,eGameSetting_RenderDistance));	
-	m_sliderRenderDistance.init(TempString,eControl_RenderDistance,0,5,DistanceToLevel(app.GetGameSettings(m_iPad,eGameSetting_RenderDistance)));
+	// Sails: changed 5 to 3 cause i removed 32 and 64 chunk RD
+	m_sliderRenderDistance.init(TempString,eControl_RenderDistance,0,3,DistanceToLevel(app.GetGameSettings(m_iPad,eGameSetting_RenderDistance)));
 	
 	swprintf( TempString, 256, L"%ls: %d%%", app.GetString( IDS_SLIDER_GAMMA ),app.GetGameSettings(m_iPad,eGameSetting_Gamma));	
 	m_sliderGamma.init(TempString,eControl_Gamma,0,100,app.GetGameSettings(m_iPad,eGameSetting_Gamma));
