@@ -134,6 +134,7 @@ private:
 	float getNightVisionScale(shared_ptr<Player> player, float a);
 public:
 	void render(float a, bool bFirst);		// 4J added bFirst
+
     void renderLevel(float a);
     void renderLevel(float a, int64_t until);
 private:

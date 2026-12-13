@@ -562,7 +562,7 @@ void GameRenderer::moveCameraToPlayer(float a)
 			pitch = -pitch;
 		}
 
-		glRotatef(pitch, 1, 0, 0);
+        glRotatef(pitch, 1, 0, 0);
 		if (localplayer->ThirdPersonView() == 2)
 		{
 			glRotatef(player->yRotO + (player->yRot - player->yRotO) * a, 0, 1, 0);
@@ -685,16 +685,6 @@ void GameRenderer::setupCamera(float a, int eye)
 
 
 	moveCameraToPlayer(a);
-
-	if (cameraFlip > 0)
-	{
-		int i = cameraFlip - 1;
-		if (i == 1) glRotatef(90, 0, 1, 0);
-		if (i == 2) glRotatef(180, 0, 1, 0);
-		if (i == 3) glRotatef(-90, 0, 1, 0);
-		if (i == 4) glRotatef(90, 1, 0, 0);
-		if (i == 5) glRotatef(-90, 1, 0, 0);
-	}
 }
 
 void GameRenderer::renderItemInHand(float a, int eye)
