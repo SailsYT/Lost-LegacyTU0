@@ -253,9 +253,10 @@ int Zombie::getDeathSound()
 	return eSoundType_MOB_ZOMBIE_DEATH;
 }    
 
+// Sails: zombies now drop feathers
 int Zombie::getDeathLoot()
 {
-	return Item::rotten_flesh_Id;
+	return Item::feather_Id;
 }
 
 void Zombie::playStepSound(int xt, int yt, int zt, int t)
@@ -266,22 +267,6 @@ void Zombie::playStepSound(int xt, int yt, int zt, int t)
 MobType Zombie::getMobType()
 {
 	return UNDEAD;
-}
-
-void Zombie::dropRareDeathLoot(int rareLootLevel)
-{
-	switch (random->nextInt(3))
-	{
-	case 0:
-		spawnAtLocation(Item::ironIngot_Id, 1);
-		break;
-	case 1:
-		spawnAtLocation(Item::carrots_Id, 1);
-		break;
-	case 2:
-		spawnAtLocation(Item::potato_Id, 1);
-		break;
-	}
 }
 
 void Zombie::populateDefaultEquipmentSlots()

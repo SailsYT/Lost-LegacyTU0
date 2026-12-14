@@ -202,7 +202,6 @@ public:
 
 protected:
 	virtual int getDeathSound();
-	virtual int getDeathLoot();
 	virtual int getHurtSound();
 
 public:

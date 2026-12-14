@@ -148,12 +148,7 @@ void PigZombie::dropDeathLoot(bool wasKilledByPlayer, int playerBonusLevel)
 	int count = random->nextInt(2 + playerBonusLevel);
 	for (int i = 0; i < count; i++)
 	{
-		spawnAtLocation(Item::rotten_flesh_Id, 1);
-	}
-	count = random->nextInt(2 + playerBonusLevel);
-	for (int i = 0; i < count; i++)
-	{
-		spawnAtLocation(Item::goldNugget_Id, 1);
+		spawnAtLocation(Item::porkChop_cooked_Id, 1);
 	}
 }
 
@@ -162,14 +157,10 @@ bool PigZombie::mobInteract(shared_ptr<Player> player)
 	return false;
 }
 
-void PigZombie::dropRareDeathLoot(int rareLootLevel)
-{
-	spawnAtLocation(Item::goldIngot_Id, 1);
-}
-
+// Sails: zombie pigmen drop 1 porkchop on death
 int PigZombie::getDeathLoot()
 {
-	return Item::rotten_flesh_Id;
+	return Item::porkChop_cooked_Id;
 }
 
 void PigZombie::populateDefaultEquipmentSlots()

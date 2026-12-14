@@ -571,27 +571,6 @@ int EntityHorse::getDeathSound()
 	return eSoundType_MOB_HORSE_DEATH; //"Mob.horse.death";
 }
 
-int EntityHorse::getDeathLoot()
-{
-	bool flag = random->nextInt(4) == 0;
-
-	int type = getType();
-	if (type == TYPE_SKELETON)
-	{
-		return Item::bone_Id;
-	}
-	if (type == TYPE_UNDEAD)
-	{
-		if (flag)
-		{
-			return 0;
-		}
-		return Item::rotten_flesh_Id;
-	}
-
-	return Item::leather_Id;
-}
-
 int EntityHorse::getHurtSound()
 {
 	openMouth();

@@ -73,7 +73,6 @@ public:
 	virtual MobType getMobType();
 
 protected:
-	virtual void dropRareDeathLoot(int rareLootLevel);
 	virtual void populateDefaultEquipmentSlots();
 
 public:

@@ -324,11 +324,8 @@ public:
 	static Item *seeds_pumpkin;
 	static Item *seeds_melon;
 
-	static Item *beef_raw;
-	static Item *beef_cooked;
 	static Item *chicken_raw;
 	static Item *chicken_cooked;
-	static Item *rotten_flesh;
 
 	static Item *enderPearl;
 
@@ -530,11 +527,8 @@ public:
 	static const int melon_Id				= 360;
 	static const int seeds_pumpkin_Id		= 361;
 	static const int seeds_melon_Id			= 362;
-	static const int beef_raw_Id			= 363;
-	static const int beef_cooked_Id			= 364;
 	static const int chicken_raw_Id			= 365;
 	static const int chicken_cooked_Id		= 366;
-	static const int rotten_flesh_Id		= 367;
 	static const int enderPearl_Id			= 368;
 
 	// 1.0.1

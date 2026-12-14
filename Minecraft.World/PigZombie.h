@@ -53,7 +53,6 @@ public:
 	virtual bool mobInteract(shared_ptr<Player> player);
 
 protected:
-	virtual void dropRareDeathLoot(int rareLootLevel);
 	virtual int getDeathLoot();
 	virtual void populateDefaultEquipmentSlots();
 

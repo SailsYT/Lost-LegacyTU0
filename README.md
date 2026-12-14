@@ -4,20 +4,36 @@ Recreating the feel of Beta 1.6.6 with extra additions and fun features!
 This project is based on source code of Minecraft Consoles (SMART CMD)
 ![Lost-LegacyTU0](Screenshots/Cove.png)
 
-## Whats New in Update 1.3?
-- added Xbox accurate lighting!
-- a toggle sprint option
-- added eat to heal
-- added C++ hotbar rendering 
-- added more splash texts
-- added festive pack (made by TofouNugget!)
-- added a cheat: vox (gives a special painting)
-- lowered the cloud height
-- removed hunger
-- removed stackable food
-- removed beef, steak, raw chicken, cooked chicken, rotten flesh, spider eye, enchanted golden apple
-- removed iggy hotbar rendering
-- removed the interface opacity slider
+## Minecraft Lost Legacy Update 1.3 Changelog
+**Additions:**
+- a toggle to allow sprinting from the game options menu
+- a toggle to enable food stacking from the world options menu
+- new cheat code: vox
+- eat to heal
+- festive pack for lost legacy
+- infinite splash texts
+- C++ hotbar rendering
+
+**Changes:**
+- the lighting has been overhauled
+- textures are now animated correctly
+- lowered the cloud height to be accurate to TU0
+- zombies now drop feathers
+- pigmen now drop porkchops
+- spiders now only drop string
+- all controller icons have been changed to there XBOX 360 counterparts
+- credits
+
+**Removed:**
+- hunger
+- iggy hotbar rendering
+- stackable food (cookies still stack to eight regardless of world option)
+- beef, cooked beef, chicken, cooked chicken, rotten flesh, spider eye, enchanted golden apple
+- horses no longer have drops
+- interface opacity slider
+- world size/resize slider
+
+if you find any bugs while playing please send reports to the Lost Legacy Discord Server, otherwise i may miss them.
 ![Lost-LegacyTU0](Screenshots/Sprint.png)
 
 ## Additions, Removals and Changes!
@@ -42,6 +58,6 @@ This project is based on source code of Minecraft Consoles (SMART CMD)
 
 ## Socials:
 - FIND ME ON DISCORD: @sailsyt
-- Join the LCE Center: https://discord.gg/hzjd6VsWS9
+- Come hang out with fellow beta enjoyers here: https://discord.gg/6NUKEdTEGd
 - Check out Legacy News Network: https://www.youtube.com/@LegacyNewsNetwork
 ![Lost-LegacyTU0](Screenshots/This.png)

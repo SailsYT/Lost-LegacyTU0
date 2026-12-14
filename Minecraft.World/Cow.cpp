@@ -88,19 +88,6 @@ void Cow::dropDeathLoot(bool wasKilledByPlayer, int playerBonusLevel)
 	{
 		spawnAtLocation(Item::leather_Id, 1);
 	}
-	// and some meat
-	count = random->nextInt(3) + 1 + random->nextInt(1 + playerBonusLevel);
-	for (int i = 0; i < count; i++)
-	{
-		if (isOnFire())
-		{
-			spawnAtLocation(Item::beef_cooked_Id, 1);
-		}
-		else
-		{
-			spawnAtLocation(Item::beef_raw_Id, 1);
-		}
-	}
 }
 
 bool Cow::mobInteract(shared_ptr<Player> player) 

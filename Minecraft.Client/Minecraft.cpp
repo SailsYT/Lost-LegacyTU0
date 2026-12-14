@@ -2552,12 +2552,9 @@ void Minecraft::tick(bool bFirst, bool bUpdateTextures)
 				case Item::fish_raw_Id:
 				case Item::fish_cooked_Id:
 				case Item::cookie_Id:
-				case Item::beef_cooked_Id:
-				case Item::beef_raw_Id:
 				case Item::chicken_cooked_Id:
 				case Item::chicken_raw_Id:
 				case Item::melon_Id:
-				case Item::rotten_flesh_Id:
 				case Item::spiderEye_Id:
 					// Check that we are actually hungry so will eat this item
 					{

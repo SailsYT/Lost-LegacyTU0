@@ -109,7 +109,6 @@ WeighedTreasure *ScatteredFeaturePieces::DesertPyramidPiece::treasureItems[Scatt
 	new WeighedTreasure(Item::goldIngot_Id, 0, 2, 7, 15),
 	new WeighedTreasure(Item::emerald_Id, 0, 1, 3, 2),
 	new WeighedTreasure(Item::bone_Id, 0, 4, 6, 20),
-	new WeighedTreasure(Item::rotten_flesh_Id, 0, 3, 7, 16),
 	// very rare for pyramids ...
 	new WeighedTreasure(Item::saddle_Id, 0, 1, 1, 3),
 	new WeighedTreasure(Item::horseArmorMetal_Id, 0, 1, 1, 1),
@@ -374,7 +373,6 @@ WeighedTreasure *ScatteredFeaturePieces::JunglePyramidPiece::treasureItems[Scatt
 	new WeighedTreasure(Item::goldIngot_Id, 0, 2, 7, 15),
 	new WeighedTreasure(Item::emerald_Id, 0, 1, 3, 2),
 	new WeighedTreasure(Item::bone_Id, 0, 4, 6, 20),
-	new WeighedTreasure(Item::rotten_flesh_Id, 0, 3, 7, 16),
 	// very rare for pyramids ...
 	new WeighedTreasure(Item::saddle_Id, 0, 1, 1, 3),
 	new WeighedTreasure(Item::horseArmorMetal_Id, 0, 1, 1, 1),
