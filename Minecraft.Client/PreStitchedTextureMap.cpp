@@ -476,8 +476,6 @@ void PreStitchedTextureMap::loadUVs()
 		ADD_ICON(8,		7,	L"minecart")
 		ADD_ICON(8,		8,	L"boat")
 		ADD_ICON(8,		9,	L"speckledMelon")
-		ADD_ICON(8,		10,	L"fermentedSpiderEye")
-		ADD_ICON(8,		11,	L"spiderEye")
 		ADD_ICON(8,		12,	L"potion")
 		ADD_ICON(8,		12,	L"glassBottle") // Same as potion
 		ADD_ICON(8,		13,	L"potion_contents")

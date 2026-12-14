@@ -338,9 +338,6 @@ public:
 	static PotionItem *potion;
 	static Item *glassBottle;
 
-	static Item *spiderEye;
-	static Item *fermentedSpiderEye;
-
 	static Item *blazePowder;
 	static Item *magmaCream;
 
@@ -538,8 +535,6 @@ public:
 	static const int netherwart_seeds_Id	= 372;
 	static const int potion_Id				= 373;
 	static const int glassBottle_Id			= 374;
-	static const int spiderEye_Id			= 375;
-	static const int fermentedSpiderEye_Id	= 376;
 	static const int blazePowder_Id			= 377;
 	static const int magmaCream_Id			= 378;
 	static const int brewingStand_Id		= 379;

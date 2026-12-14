@@ -2555,7 +2555,6 @@ void Minecraft::tick(bool bFirst, bool bUpdateTextures)
 				case Item::chicken_cooked_Id:
 				case Item::chicken_raw_Id:
 				case Item::melon_Id:
-				case Item::spiderEye_Id:
 					// Check that we are actually hungry so will eat this item
 					{
 						FoodItem *food = static_cast<FoodItem *>(itemInstance->getItem());

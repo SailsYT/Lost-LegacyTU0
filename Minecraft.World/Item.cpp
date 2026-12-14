@@ -191,8 +191,6 @@ Item *Item::goldNugget = nullptr;
 Item *Item::netherwart_seeds = nullptr;
 PotionItem *Item::potion = nullptr;
 Item *Item::glassBottle = nullptr;
-Item *Item::spiderEye = nullptr;
-Item *Item::fermentedSpiderEye = nullptr;
 Item *Item::blazePowder = nullptr;
 Item *Item::magmaCream = nullptr;
 Item *Item::brewingStand = nullptr;
@@ -413,9 +411,6 @@ void Item::staticCtor()
 
 	Item::potion =				static_cast<PotionItem *>((new PotionItem(117))->setIconName(L"potion")->setDescriptionId(IDS_ITEM_POTION)->setUseDescriptionId(IDS_DESC_POTION));
 	Item::glassBottle =			(new BottleItem(118) )												->setBaseItemTypeAndMaterial(eBaseItemType_utensil,	eMaterial_glass)->setIconName(L"glassBottle")->setDescriptionId(IDS_ITEM_GLASS_BOTTLE)->setUseDescriptionId(IDS_DESC_GLASS_BOTTLE);
-
-	Item::spiderEye =			(new FoodItem(119, 2, FoodConstants::FOOD_SATURATION_GOOD, false) )	->setEatEffect(MobEffect::poison->id, 5, 0, 1.0f)->setIconName(L"spiderEye")->setDescriptionId(IDS_ITEM_SPIDER_EYE)->setUseDescriptionId(IDS_DESC_SPIDER_EYE)->setPotionBrewingFormula(PotionBrewing::MOD_SPIDEREYE);
-	Item::fermentedSpiderEye =	(new Item(120) )													->setIconName(L"fermentedSpiderEye")->setDescriptionId(IDS_ITEM_FERMENTED_SPIDER_EYE)->setUseDescriptionId(IDS_DESC_FERMENTED_SPIDER_EYE)->setPotionBrewingFormula(PotionBrewing::MOD_FERMENTEDEYE);
 
 	Item::blazePowder =			(new Item(121) )													->setIconName(L"blazePowder")->setDescriptionId(IDS_ITEM_BLAZE_POWDER)->setUseDescriptionId(IDS_DESC_BLAZE_POWDER)->setPotionBrewingFormula(PotionBrewing::MOD_BLAZEPOWDER);
 	Item::magmaCream =			(new Item(122) )													->setIconName(L"magmaCream")->setDescriptionId(IDS_ITEM_MAGMA_CREAM)->setUseDescriptionId(IDS_DESC_MAGMA_CREAM)->setPotionBrewingFormula(PotionBrewing::MOD_MAGMACREAM);
@@ -1099,8 +1094,6 @@ const int Item::goldNugget_Id		;
 const int Item::netherwart_seeds_Id;
 const int Item::potion_Id			;
 const int Item::glassBottle_Id		;
-const int Item::spiderEye_Id			;
-const int Item::fermentedSpiderEye_Id;
 const int Item::blazePowder_Id		;
 const int Item::magmaCream_Id		;
 const int Item::brewingStand_Id		;

@@ -25,8 +25,6 @@ public:
 	static const wstring MOD_WATER;
 	static const wstring MOD_SUGAR;
 	static const wstring MOD_GHASTTEARS;
-	static const wstring MOD_SPIDEREYE;
-	static const wstring MOD_FERMENTEDEYE;
 	static const wstring MOD_SPECKLEDMELON;
 	static const wstring MOD_BLAZEPOWDER;
 	static const wstring MOD_MAGMACREAM;
