@@ -324,9 +324,6 @@ public:
 	static Item *seeds_pumpkin;
 	static Item *seeds_melon;
 
-	static Item *chicken_raw;
-	static Item *chicken_cooked;
-
 	static Item *enderPearl;
 
 	static Item *blazeRod;
@@ -524,8 +521,6 @@ public:
 	static const int melon_Id				= 360;
 	static const int seeds_pumpkin_Id		= 361;
 	static const int seeds_melon_Id			= 362;
-	static const int chicken_raw_Id			= 365;
-	static const int chicken_cooked_Id		= 366;
 	static const int enderPearl_Id			= 368;
 
 	// 1.0.1

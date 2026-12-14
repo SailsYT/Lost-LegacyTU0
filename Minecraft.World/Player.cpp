@@ -2863,8 +2863,6 @@ bool Player::isAllowedToUse(shared_ptr<ItemInstance> item)
 		case Item::fish_raw_Id:
 		case Item::fish_cooked_Id:
 		case Item::cookie_Id:
-		case Item::chicken_cooked_Id:
-		case Item::chicken_raw_Id:
 		case Item::melon_Id:
 			// bow
 		case Item::bow_Id:

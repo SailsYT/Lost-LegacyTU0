@@ -408,7 +408,6 @@ void Villager::addOffers(int addCount)
 	case PROFESSION_FARMER:
 		addItemForTradeIn(newOffers, Item::wheat_Id, random, getRecipeChance(.9f));
 		addItemForTradeIn(newOffers, Tile::wool_Id, random, getRecipeChance(.5f));
-		addItemForTradeIn(newOffers, Item::chicken_raw_Id, random, getRecipeChance(.5f));
 		addItemForTradeIn(newOffers, Item::fish_cooked_Id, random, getRecipeChance(.4f));
 		addItemForPurchase(newOffers, Item::bread_Id, random, getRecipeChance(.9f));
 		addItemForPurchase(newOffers, Item::melon_Id, random, getRecipeChance(.3f));
@@ -416,7 +415,6 @@ void Villager::addOffers(int addCount)
 		addItemForPurchase(newOffers, Item::cookie_Id, random, getRecipeChance(.3f));
 		addItemForPurchase(newOffers, Item::shears_Id, random, getRecipeChance(.3f));
 		addItemForPurchase(newOffers, Item::flintAndSteel_Id, random, getRecipeChance(.3f));
-		addItemForPurchase(newOffers, Item::chicken_cooked_Id, random, getRecipeChance(.3f));
 		addItemForPurchase(newOffers, Item::arrow_Id, random, getRecipeChance(.5f));
 		if (random->nextFloat() < getRecipeChance(.5f))
 		{
@@ -545,7 +543,6 @@ void Villager::staticCtor()
 	MIN_MAX_VALUES[Item::enderPearl_Id] = pair<int,int>(3, 4);
 	MIN_MAX_VALUES[Item::eyeOfEnder_Id] = pair<int,int>(2, 3);
 	MIN_MAX_VALUES[Item::porkChop_raw_Id] = pair<int,int>(14, 18);
-	MIN_MAX_VALUES[Item::chicken_raw_Id] = pair<int,int>(14, 18);
 	MIN_MAX_VALUES[Item::fish_cooked_Id] = pair<int,int>(9, 13);
 	MIN_MAX_VALUES[Item::seeds_wheat_Id] = pair<int,int>(34, 48);
 	MIN_MAX_VALUES[Item::seeds_melon_Id] = pair<int,int>(30, 38);
@@ -594,7 +591,6 @@ void Villager::staticCtor()
 	MIN_MAX_PRICES[Item::clock_Id] = pair<int,int>(10, 12);
 	MIN_MAX_PRICES[Tile::glowstone_Id] = pair<int,int>(-3, -1);
 	MIN_MAX_PRICES[Item::porkChop_cooked_Id] = pair<int,int>(-7, -5);
-	MIN_MAX_PRICES[Item::chicken_cooked_Id] = pair<int,int>(-8, -6);
 	MIN_MAX_PRICES[Item::eyeOfEnder_Id] = pair<int,int>(7, 11);
 	MIN_MAX_PRICES[Item::arrow_Id] = pair<int,int>(-12, -8);
 }

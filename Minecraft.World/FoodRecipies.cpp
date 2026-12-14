@@ -17,14 +17,6 @@ void FoodRecipies::addRecipes(Recipes *r)
 		L'#', Item::goldIngot, L'X', Item::apple,
 		L'F');
 
-	r->addShapedRecipy(new ItemInstance(Item::apple_gold, 1, 1), //
-		L"sssctcig",
-		L"###", //
-		L"#X#", //
-		L"###", //
-		L'#', Tile::goldBlock, L'X', Item::apple,
-		L'F');
-
 	r->addShapelessRecipy(new ItemInstance(Item::mushroomStew), 
 		L"ttig", 
 		Tile::mushroom_brown, Tile::mushroom_red, Item::bowl,

@@ -127,15 +127,6 @@ void Chicken::dropDeathLoot(bool wasKilledByPlayer, int playerBonusLevel)
 	{
 		spawnAtLocation(Item::feather_Id, 1);
 	}
-	// and some meat
-	if (this->isOnFire()) 
-	{
-		spawnAtLocation(Item::chicken_cooked_Id, 1);
-	}
-	else
-	{
-		spawnAtLocation(Item::chicken_raw_Id, 1);
-	}
 }
 
 shared_ptr<AgableMob> Chicken::getBreedOffspring(shared_ptr<AgableMob> target)

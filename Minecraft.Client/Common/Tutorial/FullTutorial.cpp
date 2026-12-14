@@ -93,8 +93,7 @@ FullTutorial::FullTutorial(int iPad, bool isTrial /*= false*/)
 
 	// While they should only eat the item we give them, includ the ability to complete this task with different items
 	int foodItems[] = {Item::mushroomStew_Id, Item::apple_Id, Item::bread_Id, Item::porkChop_raw_Id, Item::porkChop_cooked_Id,
-						Item::apple_gold_Id, Item::fish_raw_Id, Item::fish_cooked_Id, Item::cookie_Id,
-						Item::chicken_cooked_Id, Item::chicken_raw_Id, Item::melon_Id};
+						Item::apple_gold_Id, Item::fish_raw_Id, Item::fish_cooked_Id, Item::cookie_Id, Item::melon_Id};
 	addTask(e_Tutorial_State_Gameplay,  new CompleteUsingItemTask(this, IDS_TUTORIAL_TASK_FOOD_BAR_EAT_STEAK, foodItems, 15, true) );
 
 	int crftMappings[] = {MINECRAFT_ACTION_CRAFTING};
