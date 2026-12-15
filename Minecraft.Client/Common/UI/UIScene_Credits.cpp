@@ -16,7 +16,6 @@ SCreditTextItemDef UIScene_Credits::gs_aCreditDefs[MAX_CREDIT_STRINGS] =
     {L"Sails",                        NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"DeadVoxelx - world gen/ruby loader",NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"Aronx0331 - lighting and textures",NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
-    {L"Str1k3r - hit to shear",       NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"PuffMon - beta trees",         NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"",                             NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"",                             NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},

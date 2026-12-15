@@ -56,6 +56,7 @@ public:
 		// so sick of these paintings crashing the game :sob:
 		HellishEnds, //
 		MikusWorld, //
+		Nightly, //
 
 		LAST_VALUE
 	};
