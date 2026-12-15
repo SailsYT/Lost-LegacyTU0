@@ -35,6 +35,10 @@ public:
 	virtual int getUseDuration(shared_ptr<ItemInstance> itemInstance);
 	virtual UseAnim getUseAnimation(shared_ptr<ItemInstance> itemInstance);
 
+	// sails: added to begin limiting food stacking
+	// str1k3r will be happy
+	virtual int getMaxStackSize() const;
+
 	virtual shared_ptr<ItemInstance> use(shared_ptr<ItemInstance> instance, Level *level, shared_ptr<Player> player);
 
 	int getNutrition();

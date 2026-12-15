@@ -11,6 +11,13 @@
 // 4J : WESTY : Other award ... eating cooked pork chop.
 #include "net.minecraft.stats.h"
 
+// Sails: limit food stacking to 5
+int FoodItem::getMaxStackSize() const
+{
+    if (id == Item::cookie->id) return 8; // cookies must always stack to 8 
+    return 5; // if your not a cookie your only allowed to stack to 5 :P
+}
+
 void FoodItem::_init()
 {
 	// 4J Initialisers
