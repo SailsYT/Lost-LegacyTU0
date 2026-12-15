@@ -36,7 +36,7 @@ if you find any bugs while playing please send reports to the Lost Legacy Discor
 ## Additions, Removals and Changes!
 - no sprinting, XP or Hunger
 - Beta World Generation (thanks to DeadVoxelx)
-- hit to shear (thanks to [str1k3r](https://github.com/S1l3ntStr1ke87))
+- hit to shear
 - a Creative mode 
 - a brand new logo and panorama
 - over 200 new splash texts
@@ -61,6 +61,6 @@ if you find any bugs while playing please send reports to the Lost Legacy Discor
 
 ## Credits
 - Project Lead: **SAILS**
-- Project Programmers: **SAILS**, **DEADVOXELX**, **ARONX0331**, **STR1K3R**, **PUFFMON**
-- Additional Assistance: **NeoApps - original logo design**, **Blazin'Blaze - iggy/code help**, **PieBot - iggy help**, **TofouNugget - Festive Pack/Infinite Splash Texts**, **NeuroMiku_ - bestie :3**, **G-Pig - QA testing**, **Frost - new logo design**, **Andrew - helped set up the discord**, **Lillie - Lighting advisor**
+- Project Programmers: **SAILS**, **DEADVOXELX**, **ARONX0331**,**PUFFMON**
+- Additional Assistance: **NeoApps - original logo design**, **Blazin'Blaze - iggy/code help**, **PieBot - iggy help**, **TofouNugget - Festive Pack/Infinite Splash Texts**, **NeuroMiku_ - bestie :3**, **G-Pig - QA testing**, **Frost - new logo design**, **Andrew - helped set up the discord**
 - Special Thanks: **the Slop Docs**, **DisplayName400**, **caffine**, **The neoLegacy Team**, **NicoCW - Blue Light Specialist/Troll**

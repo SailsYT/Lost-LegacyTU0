@@ -67,6 +67,12 @@ int TallGrass::getColor(LevelSource *level, int x, int y, int z, int data)
         eMinecraftColour col = ((hash >> 16) & 1) ? eMinecraftColour_Grass_Jungle : eMinecraftColour_Grass_Plains;
         return Minecraft::GetInstance()->getColourTable()->getColor(col);
     }
+    else if (biome == Biome::taiga || biome == Biome::swampland || biome == Biome::iceFlats || biome == Biome::ocean || biome == Biome::frozenOcean)
+    {
+        return Minecraft::GetInstance()->getColourTable()->getColor(eMinecraftColour_Grass_Common);
+    }
+
+    return Minecraft::GetInstance()->getColourTable()->getColor(eMinecraftColour_Grass_Common);
 }
 
 int TallGrass::getResource(int data, Random *random, int playerBonusLevel)
