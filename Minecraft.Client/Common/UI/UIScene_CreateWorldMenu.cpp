@@ -70,6 +70,7 @@ UIScene_CreateWorldMenu::UIScene_CreateWorldMenu(int iPad, void *initData, UILay
 	m_MoreOptionsParams.bFireSpreads = TRUE;
 	m_MoreOptionsParams.bHostPrivileges = FALSE;
 	m_MoreOptionsParams.bTNT = TRUE;
+	m_MoreOptionsParams.bFoodStacking = TRUE;
 	m_MoreOptionsParams.iPad = iPad;
 
 	m_MoreOptionsParams.bMobGriefing = true;
@@ -1194,6 +1195,7 @@ void UIScene_CreateWorldMenu::CreateGame(UIScene_CreateWorldMenu* pClass, DWORD 
 	app.SetGameHostOption(eGameHostOption_TrustPlayers,pClass->m_MoreOptionsParams.bTrust );
 	app.SetGameHostOption(eGameHostOption_FireSpreads,pClass->m_MoreOptionsParams.bFireSpreads );
 	app.SetGameHostOption(eGameHostOption_TNT,pClass->m_MoreOptionsParams.bTNT );
+	app.SetGameHostOption(eGameHostOption_FoodStacking,pClass->m_MoreOptionsParams.bFoodStacking); 
 	app.SetGameHostOption(eGameHostOption_HostCanFly,pClass->m_MoreOptionsParams.bHostPrivileges);
 	app.SetGameHostOption(eGameHostOption_HostCanChangeHunger,pClass->m_MoreOptionsParams.bHostPrivileges);
 	app.SetGameHostOption(eGameHostOption_HostCanBeInvisible,pClass->m_MoreOptionsParams.bHostPrivileges );
