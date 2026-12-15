@@ -628,7 +628,6 @@ enum eGameHostOption
 	eGameHostOption_PvP,
 	eGameHostOption_TrustPlayers,
 	eGameHostOption_TNT,
-    eGameHostOption_FoodStacking,
 	eGameHostOption_FireSpreads,
 	eGameHostOption_CheatsEnabled, // special case
 	eGameHostOption_HostCanFly,
@@ -650,6 +649,7 @@ enum eGameHostOption
 	eGameHostOption_DoTileDrops,
 	eGameHostOption_NaturalRegeneration,
 	eGameHostOption_DoDaylightCycle,
+    eGameHostOption_FoodStacking,
 };
 
 // 4J-PB - If any new DLC items are added to the TMSFiles, this array needs updated

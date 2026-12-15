@@ -93,6 +93,7 @@ UIScene_LaunchMoreOptionsMenu::UIScene_LaunchMoreOptionsMenu(int iPad, void *ini
 	m_checkboxes[eLaunchCheckbox_Structures].init(app.GetString(IDS_GENERATE_STRUCTURES),eLaunchCheckbox_Structures,m_params->bStructures);
 	m_checkboxes[eLaunchCheckbox_FlatWorld].init(app.GetString(IDS_SUPERFLAT_WORLD),eLaunchCheckbox_FlatWorld,m_params->bFlatWorld);
     m_checkboxes[eLaunchCheckbox_FoodStacking].init(L"Food Stacking",eLaunchCheckbox_FoodStacking,m_params->bFoodStacking);
+    m_checkboxes[eLaunchCheckbox_FoodStacking].SetEnable(m_params->bGenerateOptions); // sails: disable checkbox after world creation
 	m_checkboxes[eLaunchCheckbox_BonusChest].init(app.GetString(IDS_BONUS_CHEST),eLaunchCheckbox_BonusChest,m_params->bBonusChest);
 
 	m_checkboxes[eLaunchCheckbox_KeepInventory].init(app.GetString(IDS_KEEP_INVENTORY), eLaunchCheckbox_KeepInventory, m_params->bKeepInventory);
@@ -393,7 +394,10 @@ void UIScene_LaunchMoreOptionsMenu::handleCheckboxToggled(F64 controlId, bool se
 		m_params->bFlatWorld = selected;
 		break;
 	case eLaunchCheckbox_FoodStacking:
-		m_params->bFoodStacking = selected;
+		if (m_params->bGenerateOptions)
+		{
+            m_params->bFoodStacking = selected;
+		}
 		break;
 	case eLaunchCheckbox_BonusChest:
 		m_params->bBonusChest = selected;
