@@ -56,13 +56,17 @@ int TallGrass::getColor(LevelSource *level, int x, int y, int z )
 	return getColor( level, x, y, z, level->getData(x, y, z) );
 }
 
-// 4J - changed interface to have data passed in, and put existing interface as wrapper above
+// Aron - Brought back 2012
 int TallGrass::getColor(LevelSource *level, int x, int y, int z, int data)
 {
-	int d = data;
-	if (d == DEAD_SHRUB) return 0xffffff;
-
-	return level->getBiome(x, z)->getGrassColor();
+    Biome *biome = level->getBiome(x, z);
+    if (biome == Biome::desert || biome == Biome::plains || biome == Biome::forest || biome == Biome::rainforest)
+    {
+        int hash = (x * 374761393 + y * 668265263 + z * 2147483647);
+        hash = (hash ^ (hash >> 13)) * 1274126177;
+        eMinecraftColour col = ((hash >> 16) & 1) ? eMinecraftColour_Grass_Jungle : eMinecraftColour_Grass_Plains;
+        return Minecraft::GetInstance()->getColourTable()->getColor(col);
+    }
 }
 
 int TallGrass::getResource(int data, Random *random, int playerBonusLevel)

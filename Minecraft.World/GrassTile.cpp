@@ -43,6 +43,11 @@ void GrassTile::registerIcons(IconRegister *iconRegister)
 	iconSideOverlay = iconRegister->registerIcon(L"grass_side_overlay");
 }
 
+int GrassTile::getColor(LevelSource *level, int x, int y, int z, int data)
+{
+	return level->getBiome(x, z)->getGrassColor();
+}
+
 int GrassTile::getColor() const
 {
 	// 4J Replaced
@@ -62,30 +67,6 @@ int GrassTile::getColor(int auxData)
 int GrassTile::getColor(LevelSource *level, int x, int y, int z)
 {
 	return getColor( level, x, y, z, level->getData( x, y, z ) );
-}
-
-// 4J - changed interface to have data passed in, and put existing interface as wrapper above
-int GrassTile::getColor(LevelSource *level, int x, int y, int z, int data)
-{
-	//return level->getBiomeSource()->getBiome(x, z)->getGrassColor(level, x, y, z);
-
-	int totalRed = 0;
-	int totalGreen = 0;
-	int totalBlue = 0;
-
-	for (int oz = -1; oz <= 1; oz++)
-	{
-		for (int ox = -1; ox <= 1; ox++)
-		{
-			int grassColor = level->getBiome(x + ox, z + oz)->getGrassColor();
-
-			totalRed += (grassColor & 0xff0000) >> 16;
-			totalGreen += (grassColor & 0xff00) >> 8;
-			totalBlue += (grassColor & 0xff);
-		}
-	}
-
-	return (((totalRed / 9) & 0xFF) << 16) | (((totalGreen / 9) & 0xFF) << 8) | (((totalBlue / 9) & 0xFF));
 }
 
 void GrassTile::tick(Level *level, int x, int y, int z, Random *random)
