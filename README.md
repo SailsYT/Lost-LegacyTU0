@@ -16,7 +16,6 @@ This project is based on source code of Minecraft Consoles (SMART CMD)
 
 **Changes:**
 - the lighting has been overhauled
-- textures are now animated correctly
 - lowered the cloud height to be accurate to TU0
 - zombies now drop feathers
 - pigmen now drop porkchops
@@ -30,8 +29,6 @@ This project is based on source code of Minecraft Consoles (SMART CMD)
 - stackable food (cookies still stack to eight regardless of world option)
 - beef, cooked beef, chicken, cooked chicken, rotten flesh, spider eye, enchanted golden apple
 - horses no longer have drops
-- interface opacity slider
-- world size/resize slider
 
 if you find any bugs while playing please send reports to the Lost Legacy Discord Server, otherwise i may miss them.
 ![Lost-LegacyTU0](Screenshots/Sprint.png)
@@ -61,3 +58,9 @@ if you find any bugs while playing please send reports to the Lost Legacy Discor
 - Come hang out with fellow beta enjoyers here: https://discord.gg/6NUKEdTEGd
 - Check out Legacy News Network: https://www.youtube.com/@LegacyNewsNetwork
 ![Lost-LegacyTU0](Screenshots/This.png)
+
+## Credits
+- Project Lead: **SAILS**
+- Project Programmers: **SAILS**, **DEADVOXELX**, **ARONX0331**, **STR1K3R**, **PUFFMON**
+- Additional Assistance: **NeoApps - original logo design**, **Blazin'Blaze - iggy/code help**, **PieBot - iggy help**, **TofouNugget - Festive Pack/Infinite Splash Texts**, **NeuroMiku_ - bestie :3**, **G-Pig - QA testing**, **Frost - new logo design**, **Andrew - helped set up the discord**, **Lillie - Lighting advisor**
+- Special Thanks: **the Slop Docs**, **DisplayName400**, **caffine**, **The neoLegacy Team**, **NicoCW - Blue Light Specialist/Troll**

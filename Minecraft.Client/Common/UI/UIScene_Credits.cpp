@@ -24,7 +24,7 @@ SCreditTextItemDef UIScene_Credits::gs_aCreditDefs[MAX_CREDIT_STRINGS] =
     {L"NeoApps - original logo design",NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"Blazin'Blaze - iggy/code help",NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"PieBot - iggy help",           NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
-    {L"TofouNugget - Festive Pack",   NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
+    {L"TofouNugget - Festive Pack/Infinite Splash Texts",NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"NeuroMiku_ - bestie :3",       NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"G-Pig - QA testing",           NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"Frost - new logo design",      NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
@@ -37,6 +37,7 @@ SCreditTextItemDef UIScene_Credits::gs_aCreditDefs[MAX_CREDIT_STRINGS] =
     {L"DisplayName400",               NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"Caffine",                      NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"The neoLegacy Team",           NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
+    {L"NicoCW - Blue Light Specialist/Troll", NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"",                             NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
     {L"",                             NO_TRANSLATED_STRING, NO_TRANSLATED_STRING, eSmallText},
 
