@@ -628,6 +628,7 @@ enum eGameHostOption
 	eGameHostOption_PvP,
 	eGameHostOption_TrustPlayers,
 	eGameHostOption_TNT,
+    eGameHostOption_FoodStacking,
 	eGameHostOption_FireSpreads,
 	eGameHostOption_CheatsEnabled, // special case
 	eGameHostOption_HostCanFly,
@@ -637,6 +638,7 @@ enum eGameHostOption
 	eGameHostOption_NoHUD,
 	eGameHostOption_WorldSize,
 	eGameHostOption_All,
+
 
 	eGameHostOption_DisableSaving,
 	eGameHostOption_WasntSaveOwner, // Added for PS3 save transfer, so we can add a nice message in the future instead of the creative mode one

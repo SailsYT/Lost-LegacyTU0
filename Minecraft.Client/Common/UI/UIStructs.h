@@ -333,6 +333,7 @@ typedef struct _LaunchMoreOptionsMenuInitData
 	bool bGenerateOptions;
 	bool bStructures;
 	bool bFlatWorld;
+	bool bFoodStacking;
 	bool bBonusChest;
 
 	bool bPVP;
@@ -373,6 +374,7 @@ typedef struct _LaunchMoreOptionsMenuInitData
 		bPVP = true;
 		bFireSpreads = true;
 		bTNT = true;
+		bFoodStacking = false;
 		iPad = -1;
 		worldSize = 0;
 		seed = L"";

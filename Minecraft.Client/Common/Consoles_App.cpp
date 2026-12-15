@@ -7997,6 +7997,18 @@ void CMinecraftApp::SetGameHostOption(unsigned int &uiHostSettings, eGameHostOpt
 		}
 
 		break;
+	case eGameHostOption_FoodStacking:
+		if(uiVal!=0)
+		{
+			uiHostSettings|=GAME_HOST_OPTION_BITMASK_FOODSTACKING;
+		}
+		else
+		{
+			// off
+			uiHostSettings&=~GAME_HOST_OPTION_BITMASK_FOODSTACKING;
+		}
+
+		break;
 	case eGameHostOption_FireSpreads:
 		if(uiVal!=0)
 		{
@@ -8232,6 +8244,9 @@ unsigned int CMinecraftApp::GetGameHostOption(unsigned int uiHostSettings, eGame
 		break;
 	case eGameHostOption_TNT:
 		return (uiHostSettings&GAME_HOST_OPTION_BITMASK_TNT);
+		break;
+	case eGameHostOption_FoodStacking:
+		return (uiHostSettings&GAME_HOST_OPTION_BITMASK_FOODSTACKING);
 		break;
 	case eGameHostOption_FireSpreads:
 		return (uiHostSettings&GAME_HOST_OPTION_BITMASK_FIRESPREADS);

@@ -92,6 +92,7 @@ UIScene_LaunchMoreOptionsMenu::UIScene_LaunchMoreOptionsMenu(int iPad, void *ini
 	m_checkboxes[eLaunchCheckbox_ResetNether].init(app.GetString(IDS_RESET_NETHER),eLaunchCheckbox_ResetNether,m_params->bResetNether);
 	m_checkboxes[eLaunchCheckbox_Structures].init(app.GetString(IDS_GENERATE_STRUCTURES),eLaunchCheckbox_Structures,m_params->bStructures);
 	m_checkboxes[eLaunchCheckbox_FlatWorld].init(app.GetString(IDS_SUPERFLAT_WORLD),eLaunchCheckbox_FlatWorld,m_params->bFlatWorld);
+    m_checkboxes[eLaunchCheckbox_FoodStacking].init(L"Food Stacking",eLaunchCheckbox_FoodStacking,m_params->bFoodStacking);
 	m_checkboxes[eLaunchCheckbox_BonusChest].init(app.GetString(IDS_BONUS_CHEST),eLaunchCheckbox_BonusChest,m_params->bBonusChest);
 
 	m_checkboxes[eLaunchCheckbox_KeepInventory].init(app.GetString(IDS_KEEP_INVENTORY), eLaunchCheckbox_KeepInventory, m_params->bKeepInventory);
@@ -391,6 +392,9 @@ void UIScene_LaunchMoreOptionsMenu::handleCheckboxToggled(F64 controlId, bool se
 	case eLaunchCheckbox_FlatWorld:
 		m_params->bFlatWorld = selected;
 		break;
+	case eLaunchCheckbox_FoodStacking:
+		m_params->bFoodStacking = selected;
+		break;
 	case eLaunchCheckbox_BonusChest:
 		m_params->bBonusChest = selected;
 		break;
@@ -463,6 +467,11 @@ void UIScene_LaunchMoreOptionsMenu::handleFocusChange(F64 controlId, F64 childId
 	case eLaunchCheckbox_FlatWorld:
 		stringId = IDS_GAMEOPTION_SUPERFLAT;
 		break;
+		// sails: i need to change this later
+	case eLaunchCheckbox_FoodStacking:
+		stringId = IDS_GAMEOPTION_SUPERFLAT;
+		break;
+		/////////////////////////////////////
 	case eLaunchCheckbox_BonusChest:
 		stringId = IDS_GAMEOPTION_BONUS_CHEST;
 		break;
