@@ -436,6 +436,9 @@ void UIScene_LaunchMoreOptionsMenu::handleCheckboxToggled(F64 controlId, bool se
 void UIScene_LaunchMoreOptionsMenu::handleFocusChange(F64 controlId, F64 childId)
 {
 	int stringId = 0;
+	// Sails: id rather not fuck with strings
+	// so ima write the description as normal text
+    wstring extraNote;
 	switch(static_cast<int>(controlId))
 	{
 	case eLaunchCheckbox_Online:
@@ -471,11 +474,12 @@ void UIScene_LaunchMoreOptionsMenu::handleFocusChange(F64 controlId, F64 childId
 	case eLaunchCheckbox_FlatWorld:
 		stringId = IDS_GAMEOPTION_SUPERFLAT;
 		break;
-		// sails: i need to change this later
+		// sails: strings are stupid so im adding my description
+		// as plain text, works the same tbfr
 	case eLaunchCheckbox_FoodStacking:
 		stringId = IDS_GAMEOPTION_SUPERFLAT;
+        extraNote = L"Allows food to be stacked to 5, cookies stack to 8 regardless of this option!";
 		break;
-		/////////////////////////////////////
 	case eLaunchCheckbox_BonusChest:
 		stringId = IDS_GAMEOPTION_BONUS_CHEST;
 		break;
@@ -520,6 +524,7 @@ void UIScene_LaunchMoreOptionsMenu::handleFocusChange(F64 controlId, F64 childId
 	};
 
 	wstring wsText=app.GetString(stringId);	
+	if (!extraNote.empty()) wsText = extraNote;
 	EHTMLFontSize size = eHTMLSize_Normal;
 	if(!RenderManager.IsHiDef() && !RenderManager.IsWidescreen())
 	{
