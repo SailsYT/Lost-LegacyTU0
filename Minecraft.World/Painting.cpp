@@ -30,20 +30,23 @@ const _Motive *Painting::Motive::values[] = {
 	new _Motive(L"Wanderer", 16, 32, 0 * 16, 4 * 16), //
 	new _Motive(L"Graham", 16, 32, 1 * 16, 4 * 16), //
 
-	new _Motive(L"Match", 32, 32, 0 * 16, 8 * 16), //
+    new _Motive(L"Match", 32, 32, 0 * 16, 8 * 16),    //
 	new _Motive(L"Bust", 32, 32, 2 * 16, 8 * 16), //
 	new _Motive(L"Stage", 32, 32, 4 * 16, 8 * 16), //
 	new _Motive(L"Void", 32, 32, 6 * 16, 8 * 16), //
 	new _Motive(L"SkullAndRoses", 32, 32, 8 * 16, 8 * 16), //
 	new _Motive(L"Wither", 32, 32, 10 * 16, 8 * 16),
 	new _Motive(L"Fighters", 64, 32, 0 * 16, 6 * 16), //
-
+	
 	new _Motive(L"Pointer", 64, 64, 0 * 16, 12 * 16), //
 	new _Motive(L"Pigscene", 64, 64, 4 * 16, 12 * 16), //
 	new _Motive(L"BurningSkull", 64, 64, 8 * 16, 12 * 16), //
 
 	new _Motive(L"Skeleton", 64, 48, 12 * 16, 4 * 16), //
 	new _Motive(L"DonkeyKong", 64, 48, 12 * 16, 7 * 16), //
+
+	// Sails: add voxels painting :D
+    new _Motive(L"HellishEnds", 32, 32, 8 * 16, 6 * 16), ////
 };
 
 // 4J Stu - Rather than creating a new string object here I am just using the

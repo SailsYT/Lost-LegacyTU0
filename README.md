@@ -8,7 +8,7 @@ This project is based on source code of Minecraft Consoles (SMART CMD)
 **Additions:**
 - a toggle to allow sprinting from the game options menu
 - a toggle to enable food stacking from the world options menu
-- new cheat code: vox
+- added some new paintings
 - eat to heal
 - festive pack for lost legacy
 - infinite splash texts
