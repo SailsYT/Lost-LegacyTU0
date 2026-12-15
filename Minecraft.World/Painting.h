@@ -52,9 +52,10 @@ public:
 		Skeleton, //
 		DonkeyKong, //
 
-		// sails: add hellish ends
+		// sails: add new paintings
 		// so sick of these paintings crashing the game :sob:
 		HellishEnds, //
+		MikusWorld, //
 
 		LAST_VALUE
 	};
