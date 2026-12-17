@@ -267,7 +267,7 @@ void Gui::render(float a, bool mouseFree, int xMouse, int yMouse)
 			glScalef(fScaleFactorWidth, fScaleFactorHeight, fScaleFactorWidth);
 		}
 
-		// Sails: C++ hotbar, inspired by Str1k3r's
+		// Sails: C++ hotbar
 #ifdef _WINDOWS64
 		if (bDisplayGui && minecraft->player->inventory)
 		{
@@ -348,13 +348,15 @@ void Gui::render(float a, bool mouseFree, int xMouse, int yMouse)
 				}
 
 				// armor bar
+				// 1.3.2: idk what the fuck is causing this bug :/
                 const int armor = minecraft->player->getArmorValue();
 
 				if (armor > 0)
 				{
 					for (int i = 0; i < 10; i++)
 					{
-                        const int x = armorX - i * 8 - 9;
+                        const int slot = 9 - i;
+                        const int x = armorX - slot * 8 - 9;
                         const int y = heartY;
 
 						if (i * 2 + 1 < armor)
