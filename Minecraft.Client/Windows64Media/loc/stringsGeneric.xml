@@ -627,25 +627,7 @@ so they can easily join you.
 
 	<data name="IDS_HOW_TO_PLAY_WHATSNEW">
 		<value>{*T3*}Changes and Additions{*ETW*}{*B*}{*B*}
-- Added new items - Hardened Clay, Stained Clay, Block of Coal, Hay Bale, Activator Rail, Block of Redstone, Daylight Sensor, Dropper, Hopper, Minecart with Hopper, Minecart with TNT, Redstone Comparator, Weighted Pressure Plate, Beacon, Trapped Chest, Firework Rocket, Firework Star, Nether Star, Lead, Horse Armor, Name Tag, Horse Spawn Egg{*B*}
-- Added new Mobs - Wither, Wither Skeletons, Witches, Bats, Horses, Donkeys and Mules{*B*}
-- Added new terrain generation features - Witch Huts.{*B*}
-- Added Beacon interface.{*B*}
-- Added Horse interface.{*B*}
-- Added Hopper interface.{*B*}
-- Added Fireworks - Fireworks interface is accessible from the Crafting Table when you have the ingredients to craft a Firework Star or Firework Rocket.{*B*}
-- Added 'Adventure Mode' - You can only break blocks with the correct tools.{*B*}
-- Added lots of new sounds.{*B*}
-- Mobs, items and projectiles can now pass through portals.{*B*}
-- Repeaters can now be locked by powering their sides with another Repeater.{*B*}
-- Zombies and Skeletons can now spawn with different weapons and armor.{*B*}
-- New death messages.{*B*}
-- Name mobs with a Name Tag, and rename containers to change the title when the menu is open.{*B*}
-- Bonemeal no longer instantly grows everything to full size, and instead randomly grows in stages.{*B*}
-- A Redstone signal describing the contents of Chests, Brewing Stands, Dispensers and Jukeboxes can be detected by placing a Redstone Comparator directly against them.{*B*}
-- Dispensers can face in any direction.{*B*}
-- Eating a Golden Apple gives the player extra "absorption" health  for a short period.{*B*}
-- The longer you remain in an area the harder the monsters that spawn in that area will be.{*B*}
+- bonemeal now instanly grows wheat and saplings! {*B*}
 </value>
 	</data>	
 
