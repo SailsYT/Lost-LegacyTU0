@@ -134,40 +134,9 @@ bool DyePowderItem::useOn(shared_ptr<ItemInstance> itemInstance, shared_ptr<Play
 			return true;
 		}
 	}
-	else if (itemInstance->getAuxValue() == BROWN)
-	{
-		// plant cocoa
-
-		int tile = level->getTile(x, y, z);
-		int data = level->getData(x, y, z);
-
-		if (tile == Tile::treeTrunk_Id && TreeTile::getWoodType(data) == TreeTile::JUNGLE_TRUNK)
-		{
-			if (face == 0) return false;
-			if (face == 1) return false;
-			if (face == 2) z--;
-			if (face == 3) z++;
-			if (face == 4) x--;
-			if (face == 5) x++;
-
-			if(!bTestUseOnOnly)
-			{
-				if (level->isEmptyTile(x, y, z))
-				{
-					int cocoaData = Tile::tiles[Tile::cocoa_Id]->getPlacedOnFaceDataValue(level, x, y, z, face, clickX, clickY, clickZ, 0);
-					level->setTileAndData(x, y, z, Tile::cocoa_Id, cocoaData, Tile::UPDATE_CLIENTS);
-					if (!player->abilities.instabuild)
-					{
-						itemInstance->count--;
-					}
-				}
-			}
-			return true;
-		}
-	}
-	return false;
 }
 
+// sails 1.3.2: 4J i love your fuckin code
 bool DyePowderItem::growCrop(shared_ptr<ItemInstance> itemInstance, Level *level, int x, int y, int z, bool bTestUseOnOnly)
 {
 	int tile = level->getTile(x, y, z);
@@ -177,45 +146,7 @@ bool DyePowderItem::growCrop(shared_ptr<ItemInstance> itemInstance, Level *level
 		{	
 			if (!level->isClientSide) 
 			{
-				if (level->random->nextFloat() < 0.45) static_cast<Sapling *>(Tile::sapling)->advanceTree(level, x, y, z, level->random);
-				itemInstance->count--;
-			}
-		}
-		return true;
-	}
-	else if (tile == Tile::mushroom_brown_Id || tile == Tile::mushroom_red_Id)
-	{
-		if(!bTestUseOnOnly)
-		{
-			if (!level->isClientSide)
-			{
-				if (level->random->nextFloat() < 0.4) static_cast<Mushroom *>(Tile::tiles[tile])->growTree(level, x, y, z, level->random);
-				itemInstance->count--;
-			}
-		}
-		return true;
-	}
-	else if (tile == Tile::melonStem_Id || tile == Tile::pumpkinStem_Id)
-	{
-		if (level->getData(x, y, z) == 7) return false;
-		if(!bTestUseOnOnly)
-		{
-			if (!level->isClientSide)
-			{
-				static_cast<StemTile *>(Tile::tiles[tile])->growCrops(level, x, y, z);
-				itemInstance->count--;
-			}
-		}
-		return true;
-	} 
-	else if (tile == Tile::carrots_Id || tile == Tile::potatoes_Id)
-	{
-		if (level->getData(x, y, z) == 7) return false;
-		if(!bTestUseOnOnly)
-		{
-			if (!level->isClientSide) 
-			{
-				static_cast<CropTile *>(Tile::tiles[tile])->growCrops(level, x, y, z);
+				if (level->random->nextFloat() < 1) static_cast<Sapling *>(Tile::sapling)->growTree(level, x, y, z, level->random);
 				itemInstance->count--;
 			}
 		}
@@ -234,23 +165,6 @@ bool DyePowderItem::growCrop(shared_ptr<ItemInstance> itemInstance, Level *level
 		}
 		return true;
 	}
-	else if (tile == Tile::cocoa_Id)
-	{
-		if(!bTestUseOnOnly)
-		{
-			int data = level->getData(x, y, z);
-			int direction = DirectionalTile::getDirection(data);
-			int age = CocoaTile::getAge(data);
-			if (age >= 2) return false;
-			if (!level->isClientSide)
-			{
-				age++;
-				level->setData(x, y, z, (age << 2) | direction, Tile::UPDATE_CLIENTS);
-				itemInstance->count--;
-			}
-		}
-		return true;
-	} 
 	else if (tile == Tile::grass_Id) 
 	{
 		if(!bTestUseOnOnly)
