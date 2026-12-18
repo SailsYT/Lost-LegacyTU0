@@ -13,29 +13,11 @@ static UIScene_HowToPlay::SHowToPlayPageDef gs_aPageDefs[ eHowToPlay_NumPages ] 
 	{ IDS_HOW_TO_PLAY_INVENTORY,	UIScene_HowToPlay::eHowToPlay_LabelIInventory,			1},			// eHowToPlay_Inventory
 	{ IDS_HOW_TO_PLAY_CHEST,		UIScene_HowToPlay::eHowToPlay_LabelSCInventory,		2},			// eHowToPlay_Chest
 	{ IDS_HOW_TO_PLAY_LARGECHEST,	UIScene_HowToPlay::eHowToPlay_LabelLCInventory,		2},			// eHowToPlay_LargeChest
-	{ IDS_HOW_TO_PLAY_ENDERCHEST,	0,									0},			// eHowToPlay_EnderChest
 	{ IDS_HOW_TO_PLAY_CRAFTING,		UIScene_HowToPlay::eHowToPlay_LabelCItem,				3},			// eHowToPlay_InventoryCrafting
 	{ IDS_HOW_TO_PLAY_CRAFT_TABLE,	UIScene_HowToPlay::eHowToPlay_LabelCTItem,				3},			// eHowToPlay_CraftTable
 	{ IDS_HOW_TO_PLAY_FURNACE,		UIScene_HowToPlay::eHowToPlay_LabelFFuel,				4},			// eHowToPlay_Furnace
 	{ IDS_HOW_TO_PLAY_DISPENSER,	UIScene_HowToPlay::eHowToPlay_LabelDText,				2},			// eHowToPlay_Dispenser
-	{ IDS_HOW_TO_PLAY_BREWING,		UIScene_HowToPlay::eHowToPlay_LabelBBrew,				2},			// eHowToPlay_Brewing
-	{ IDS_HOW_TO_PLAY_ENCHANTMENT,	UIScene_HowToPlay::eHowToPlay_LabelEEnchant,			2},			// eHowToPlay_Enchantment
-	{ IDS_HOW_TO_PLAY_ANVIL,		UIScene_HowToPlay::eHowToPlay_LabelAnvil_Inventory,		3},			// eHowToPlay_Anvil
-	{ IDS_HOW_TO_PLAY_FARMANIMALS,	0,									0},			// eHowToPlay_Breeding
-	{ IDS_HOW_TO_PLAY_BREEDANIMALS,	0,									0},			// eHowToPlay_Breeding
-	{ IDS_HOW_TO_PLAY_TRADING,		UIScene_HowToPlay::eHowToPlay_LabelTrading_Inventory,	5},			// eHowToPlay_Trading
-	{ IDS_HOW_TO_PLAY_HORSES,		0,									0},			// eHowToPlay_Horses
-	{ IDS_HOW_TO_PLAY_BEACONS,		0,									0},			// eHowToPlay_Beacons
-	{ IDS_HOW_TO_PLAY_FIREWORKS,	0,									0},			// eHowToPlay_Fireworks
-	{ IDS_HOW_TO_PLAY_HOPPERS,		0,									0},			// eHowToPlay_Hoppers
-	{ IDS_HOW_TO_PLAY_DROPPERS,		0,									0},			// eHowToPlay_Droppers
 	{ IDS_HOW_TO_PLAY_NETHERPORTAL,	0,									0},			// eHowToPlay_NetherPortal
-	{ IDS_HOW_TO_PLAY_THEEND,		0,									0},			// eHowToPlay_NetherPortal
-#ifdef _XBOX
-	{ IDS_HOW_TO_PLAY_SOCIALMEDIA,	0,									0},			// eHowToPlay_SocialMedia
-	{ IDS_HOW_TO_PLAY_BANLIST,		0,									0},			// eHowToPlay_BanList
-#endif
-	{ IDS_HOW_TO_PLAY_HOSTOPTIONS,	0,									0},			// eHowToPlay_HostOptions
 };
 
 int gs_pageToFlashMapping[eHowToPlay_NumPages] =
@@ -48,32 +30,11 @@ int gs_pageToFlashMapping[eHowToPlay_NumPages] =
 	5, //eHowToPlay_Inventory,
 	6, //eHowToPlay_Chest,
 	7, //eHowToPlay_LargeChest,
-	23, //eHowToPlay_Enderchest,
 	8, //eHowToPlay_InventoryCrafting,
 	9, //eHowToPlay_CraftTable,
 	10, //eHowToPlay_Furnace,
 	11, //eHowToPlay_Dispenser,
-
-	12, //eHowToPlay_Brewing,
-	13, //eHowToPlay_Enchantment,
-	21, //eHowToPlay_Anvil,
-	14, //eHowToPlay_FarmingAnimals,
-	15, //eHowToPlay_Breeding,
-	22, //eHowToPlay_Trading,
-
-	24, //eHowToPlay_Horses
-	25, //eHowToPlay_Beacons
-	26, //eHowToPlay_Fireworks
-	27, //eHowToPlay_Hoppers
-	28, //eHowToPlay_Droppers
-
 	16, //eHowToPlay_NetherPortal,
-	17, //eHowToPlay_TheEnd,
-#ifdef _XBOX
-	18, //eHowToPlay_SocialMedia,
-	19, //eHowToPlay_BanList,
-#endif
-	20, //eHowToPlay_HostOptions,
 };
 
 UIScene_HowToPlay::UIScene_HowToPlay(int iPad, void *initData, UILayer *parentLayer) : UIScene(iPad, parentLayer)
@@ -100,39 +61,9 @@ UIScene_HowToPlay::UIScene_HowToPlay(int iPad, void *initData, UILayer *parentLa
 	m_labels[ eHowToPlay_LabelIInventory].init(inventoryString);
 	m_labels[ eHowToPlay_LabelDInventory].init(inventoryString);
 	m_labels[ eHowToPlay_LabelDText].init(app.GetString(IDS_DISPENSER));
-	m_labels[ eHowToPlay_LabelEEnchant].init(app.GetString(IDS_ENCHANT));
 	m_labels[ eHowToPlay_LabelEInventory].init(inventoryString);
-	m_labels[ eHowToPlay_LabelBBrew].init(app.GetString(IDS_BREWING_STAND));
 	m_labels[ eHowToPlay_LabelBInventory].init(inventoryString);
-	m_labels[ eHowToPlay_LabelAnvil_Inventory].init(inventoryString.c_str());
 	
-	wstring wsTemp = app.GetString(IDS_REPAIR_COST);
-	wsTemp.replace( wsTemp.find(L"%d"), 2, wstring(L"8") );
-
-	m_labels[ eHowToPlay_LabelAnvil_Cost].init(wsTemp.c_str());
-	m_labels[ eHowToPlay_LabelAnvil_ARepairAndName].init(app.GetString(IDS_REPAIR_AND_NAME));
-	m_labels[ eHowToPlay_LabelTrading_Inventory].init(inventoryString.c_str());
-	m_labels[ eHowToPlay_LabelTrading_Offer2].init(app.GetString(IDS_ITEM_EMERALD));
-	m_labels[ eHowToPlay_LabelTrading_Offer1].init(app.GetString(IDS_ITEM_EMERALD));
-	m_labels[ eHowToPlay_LabelTrading_NeededForTrade].init(app.GetString(IDS_REQUIRED_ITEMS_FOR_TRADE));
-
-	m_labels[ eHowToPlay_LabelBeacon_PrimaryPower].init(app.GetString(IDS_CONTAINER_BEACON_PRIMARY_POWER));
-	m_labels[ eHowToPlay_LabelBeacon_SecondaryPower].init(app.GetString(IDS_CONTAINER_BEACON_SECONDARY_POWER));
-
-	m_labels[ eHowToPlay_LabelFireworksText].init(app.GetString(IDS_HOW_TO_PLAY_MENU_FIREWORKS));
-	m_labels[ eHowToPlay_LabelFireworksInventory].init(inventoryString.c_str());
-
-	m_labels[ eHowToPlay_LabelHopperText].init(app.GetString(IDS_TILE_HOPPER));
-	m_labels[ eHowToPlay_LabelHopperInventory].init(inventoryString.c_str());
-
-	m_labels[ eHowToPlay_LabelDropperText].init(app.GetString(IDS_TILE_DROPPER));
-	m_labels[ eHowToPlay_LabelDropperInventory].init(inventoryString.c_str());
-
-	wsTemp = app.GetString(IDS_VILLAGER_OFFERS_ITEM);
-	wsTemp = replaceAll(wsTemp,L"{*VILLAGER_TYPE*}",app.GetString(IDS_VILLAGER_PRIEST));
-	wsTemp.replace(wsTemp.find(L"%s"),2, app.GetString(IDS_TILE_LIGHT_GEM));
-	m_labels[ eHowToPlay_LabelTrading_VillagerOffers].init(wsTemp.c_str());
-
 	// Extract pad and required page from init data. We just put the data into the pointer rather than using it as an address.
 	size_t uiInitData = ( size_t )( initData );
 	

@@ -22,24 +22,8 @@ private:
 		eHTPButton_Crafting,
 		eHTPButton_Furnace,
 		eHTPButton_Dispenser,
-		eHTPButton_Brewing,
-		eHTPButton_Enchantment,
-		eHTPButton_Anvil,
-		eHTPButton_FarmingAnimals,
-		eHTPButton_Breeding,
-		eHTPButton_Trading,
-		eHTPButton_Horses,
-		eHTPButton_Beacons,
-		eHTPButton_Fireworks,
-		eHTPButton_Hoppers,
-		eHTPButton_Droppers,
 		eHTPButton_NetherPortal,
-		eHTPButton_TheEnd,
-#ifdef _XBOX
-		eHTPButton_SocialMedia,
-		eHTPButton_BanningLevels,
-#endif
-		eHTPButton_HostOptions,
+
 		eHTPButton_Max,
 	};
 	

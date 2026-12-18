@@ -15,27 +15,7 @@ unsigned int UIScene_HowToPlayMenu::m_uiHTPButtonNameA[]=
 	IDS_HOW_TO_PLAY_MENU_CRAFTING,		  // eHTPButton_Crafting,
 	IDS_HOW_TO_PLAY_MENU_FURNACE,		  // eHTPButton_Furnace,
 	IDS_HOW_TO_PLAY_MENU_DISPENSER,		  // eHTPButton_Dispenser,
-
-	IDS_HOW_TO_PLAY_MENU_BREWING,		  // eHTPButton_Brewing,
-	IDS_HOW_TO_PLAY_MENU_ENCHANTMENT,	  // eHTPButton_Enchantment,
-	IDS_HOW_TO_PLAY_MENU_ANVIL,
-	IDS_HOW_TO_PLAY_MENU_FARMANIMALS,		  // eHTPButton_Breeding,
-	IDS_HOW_TO_PLAY_MENU_BREEDANIMALS,		  // eHTPButton_Breeding,
-	IDS_HOW_TO_PLAY_MENU_TRADING,
-
-	IDS_HOW_TO_PLAY_MENU_HORSES,
-	IDS_HOW_TO_PLAY_MENU_BEACONS,
-	IDS_HOW_TO_PLAY_MENU_FIREWORKS,
-	IDS_HOW_TO_PLAY_MENU_HOPPERS,
-	IDS_HOW_TO_PLAY_MENU_DROPPERS,
-
 	IDS_HOW_TO_PLAY_MENU_NETHERPORTAL,		// eHTPButton_NetherPortal,
-	IDS_HOW_TO_PLAY_MENU_THEEND,			// eHTPButton_TheEnd,
-#ifdef _XBOX
-	IDS_HOW_TO_PLAY_MENU_SOCIALMEDIA,		// eHTPButton_SocialMedia,
-	IDS_HOW_TO_PLAY_MENU_BANLIST,			// eHTPButton_BanningLevels,
-#endif
-	IDS_HOW_TO_PLAY_MENU_HOSTOPTIONS,		// eHTPButton_HostOptions,
 };
 
 // mapping the buttons to a scene value
@@ -51,27 +31,7 @@ unsigned int UIScene_HowToPlayMenu::m_uiHTPSceneA[]=
 	eHowToPlay_InventoryCrafting,
 	eHowToPlay_Furnace,
 	eHowToPlay_Dispenser,
-
-	eHowToPlay_Brewing,
-	eHowToPlay_Enchantment,
-	eHowToPlay_Anvil,
-	eHowToPlay_FarmingAnimals,
-	eHowToPlay_Breeding,
-	eHowToPlay_Trading,
-
-	eHowToPlay_Horses,
-	eHowToPlay_Beacons,
-	eHowToPlay_Fireworks,
-	eHowToPlay_Hoppers,
-	eHowToPlay_Droppers,
-
 	eHowToPlay_NetherPortal,
-	eHowToPlay_TheEnd,
-#ifdef _XBOX
-	eHowToPlay_SocialMedia,
-	eHowToPlay_BanList,
-#endif
-	eHowToPlay_HostOptions,
 };
 
 UIScene_HowToPlayMenu::UIScene_HowToPlayMenu(int iPad, void *initData, UILayer *parentLayer) : UIScene(iPad, parentLayer)

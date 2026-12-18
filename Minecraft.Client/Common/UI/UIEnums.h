@@ -209,32 +209,12 @@ enum EHowToPlayPage
 	eHowToPlay_Inventory,
 	eHowToPlay_Chest,
 	eHowToPlay_LargeChest,
-	eHowToPlay_Enderchest,
 	eHowToPlay_InventoryCrafting,
 	eHowToPlay_CraftTable,
 	eHowToPlay_Furnace,
 	eHowToPlay_Dispenser,
-
-	eHowToPlay_Brewing,
-	eHowToPlay_Enchantment,
-	eHowToPlay_Anvil,
-	eHowToPlay_FarmingAnimals,
-	eHowToPlay_Breeding,
-	eHowToPlay_Trading,
-
-	eHowToPlay_Horses,
-	eHowToPlay_Beacons,
-	eHowToPlay_Fireworks,
-	eHowToPlay_Hoppers,
-	eHowToPlay_Droppers,
-
 	eHowToPlay_NetherPortal,
-	eHowToPlay_TheEnd,
-#ifdef _XBOX
-	eHowToPlay_SocialMedia,
-	eHowToPlay_BanList,
-#endif
-	eHowToPlay_HostOptions,
+
 	eHowToPlay_NumPages
 };
 
