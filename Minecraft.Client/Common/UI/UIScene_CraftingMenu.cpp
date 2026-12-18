@@ -22,6 +22,9 @@ UIScene_CraftingMenu::UIScene_CraftingMenu(int iPad, void *_initData, UILayer *p
 #endif
 	m_bIgnoreKeyPresses = false;
 
+	// sails: update wood type after 1000 ms
+    m_iNextWoodPreTime = System::currentTimeMillis() + 1000;
+
 	CraftingPanelScreenInput* initData = static_cast<CraftingPanelScreenInput *>(_initData);
 	m_iContainerType=initData->iContainerType;
 	m_pPlayer=initData->player;
@@ -192,6 +195,26 @@ UIScene_CraftingMenu::UIScene_CraftingMenu(int iPad, void *_initData, UILayer *p
 	}
 	ui.TouchBoxRebuild(this);
 #endif
+}
+
+// sails: 1000 ms timer to display logs in crafting table
+void UIScene_CraftingMenu::tick()
+{
+    UIScene::tick();
+
+	int64_t iCurrentTime = System::currentTimeMillis();
+
+	// wait 4 the next preview (pre) update
+    if (iCurrentTime < m_iNextWoodPreTime)
+		return;
+
+	m_iNextWoodPreTime = iCurrentTime + 1000;
+
+	// update ingredient preview if the wood type has changed
+	if (UpdateWoodLogPre(true))
+	{
+        DisplayIngredients();
+	}
 }
 
 void UIScene_CraftingMenu::handleDestroy()

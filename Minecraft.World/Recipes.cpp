@@ -55,22 +55,8 @@ Recipes::Recipes()
 		L"sczg",
 		L"#", //
 
-		L'#', new ItemInstance(Tile::treeTrunk, 1, 0),
-		L'S');
-
-	// TU9 - adding coloured wood
-	addShapedRecipy(new ItemInstance(Tile::wood, 4, TreeTile::BIRCH_TRUNK), //
-		L"sczg",
-		L"#", //
-
-		L'#', new ItemInstance(Tile::treeTrunk, 1, TreeTile::BIRCH_TRUNK),
-		L'S');
-
-	addShapedRecipy(new ItemInstance(Tile::wood, 4, TreeTile::DARK_TRUNK), //
-		L"sczg",
-		L"#", //
-
-		L'#', new ItemInstance(Tile::treeTrunk, 1, TreeTile::DARK_TRUNK),
+		// sails: any of the 3 logs can be crafted into planks, parity with TU0 :3
+		L'#', new ItemInstance(Tile::treeTrunk, 1, Recipes::ANY_AUX_VALUE),
 		L'S');
 
 	addShapedRecipy(new ItemInstance(Item::stick, 4), //

@@ -117,7 +117,120 @@ IUIScene_CraftingMenu::IUIScene_CraftingMenu()
 	}
 
 	m_iDisplayDescription=DISPLAY_INVENTORY;
+	// display the selected log type in crafting grid preview
+    m_iDisplayLogAuxValue = 0;
 	m_iIngredientsC=0;
+}
+
+// sails: updates the current log type and advances to the next if availible 
+bool IUIScene_CraftingMenu::UpdateWoodLogPre(bool bAdvance)
+{
+    if (!m_pPlayer || !m_pPlayer->inventory) 
+		return false;
+
+	if (m_iCurrentSlotHIndex < 0 || m_iCurrentSlotHIndex >= m_iCraftablesMaxHSlotC || CanBeMadeA[m_iCurrentSlotHIndex].iCount == 0)
+	{
+            return false;
+	}
+
+	// need to find the currently selected recipe 
+	// pls stop giving me errors :/
+	int iSlot = 0;
+
+	if (CanBeMadeA[m_iCurrentSlotHIndex].iCount > 1)
+	{
+        iSlot = iVSlotIndexA[m_iCurrentSlotVIndex];
+	}
+
+	if (iSlot < 0 || iSlot >= CanBeMadeA[m_iCurrentSlotHIndex].iCount) iSlot = 0;
+
+	int iRecipe = CanBeMadeA[m_iCurrentSlotHIndex].iRecipeA[iSlot];
+	
+	Recipy::INGREDIENTS_REQUIRED *pRecipeIngredientsRequired = Recipes::getInstance()->getRecipeIngredientsArray();
+
+	// only rotate the preview for recipes that accept any of the 3 log types 
+	// (so legit just wood planks i think (>w<))
+    bool bUsesAnyLog = false;
+
+	for (int i = 0; i < pRecipeIngredientsRequired[iRecipe].iIngC; i++)
+	{
+		if (pRecipeIngredientsRequired[iRecipe].iIngIDA[i] == Tile::treeTrunk_Id && pRecipeIngredientsRequired[iRecipe].iIngAuxValA[i] == Recipes::ANY_AUX_VALUE)
+		{
+            bUsesAnyLog = true;
+            break;
+		}
+	}
+
+	if (!bUsesAnyLog)
+		return false;
+
+	// check what log types the player has in their inventory
+    bool bHasOak = false;
+    bool bHasBirch = false; // holy shit i cant spell today
+    bool bHasSpruce = false;
+
+	for (unsigned int k = 0; k < m_pPlayer->inventory->items.length; k++)
+	{
+        if (m_pPlayer->inventory->items[k] == nullptr)
+			continue;
+
+        if (m_pPlayer->inventory->items[k]->id != Tile::treeTrunk_Id)
+			continue;
+
+		int iAux = m_pPlayer->inventory->items[k]->getAuxValue() & 0xFF;
+
+		if (iAux == 0) 
+			bHasOak = true;
+        else if (iAux == TreeTile::BIRCH_TRUNK)
+            bHasBirch = true;
+        else if (iAux == TreeTile::DARK_TRUNK) 
+			bHasSpruce = true;
+	}
+
+	// log list needs to be consistent, otherwise itll look weird
+    int iAllLogs[3];
+    int iAllCount = 0;
+
+	if (bHasOak) 
+		iAllLogs[iAllCount++] = 0;
+    if (bHasBirch)
+		iAllLogs[iAllCount++] = TreeTile::BIRCH_TRUNK;
+    if (bHasSpruce)
+		iAllLogs[iAllCount++] = TreeTile::DARK_TRUNK;
+
+	int iPreAux = m_iDisplayLogAuxValue;
+
+	if (iAllCount == 0)
+	{
+        m_iDisplayLogAuxValue = 0;
+	}
+	else
+	{
+        int iCurrentIndex = -1;
+
+		for (int i = 0; i < iAllCount; i++)
+		{
+			if (iAllLogs[i] == m_iDisplayLogAuxValue)
+			{
+                iCurrentIndex = i;
+                break;
+			}
+		}
+
+		if (iCurrentIndex == -1)
+		{
+			// if the previously displayed wood type is used up
+			// swap to the first availible type
+            m_iDisplayLogAuxValue = iAllLogs[0];
+		}
+		else if (bAdvance && iAllCount > 1)
+		{
+			// move to the next log type
+            m_iDisplayLogAuxValue = iAllLogs[(iCurrentIndex + 1) % iAllCount];
+		}
+	}
+	
+	return iPreAux != m_iDisplayLogAuxValue;
 }
 
 LPCWSTR IUIScene_CraftingMenu::GetGroupNameText(int iGroupType)
@@ -1044,6 +1157,9 @@ void IUIScene_CraftingMenu::DisplayIngredients()
 	// hide the previous ingredients
 	hideAllIngredientsSlots();
 
+	// keep the displayed log type in sync with the recipes and the inventory
+    UpdateWoodLogPre(false);
+
 	if(CanBeMadeA[m_iCurrentSlotHIndex].iCount!=0)
 	{
 		int iSlot,iRecipy;
@@ -1095,9 +1211,18 @@ void IUIScene_CraftingMenu::DisplayIngredients()
 			}
 			setIngredientDescriptionText(i,app.GetString(idescID));
 
-
-			if( (iAuxVal & 0xFF) == 0xFF) // 4J Stu - If the aux value is set to match any
-				iAuxVal = 0;
+			// resolve wildcard meta using displayed log type
+			if ((iAuxVal & 0xFF) == 0xFF)
+			{
+				if (id == Tile::treeTrunk_Id)
+				{
+                    iAuxVal = m_iDisplayLogAuxValue;
+				}
+				else
+				{
+                    iAuxVal = 0;
+				}
+			}
 
 			// 4J Stu - For clocks and compasses we set the aux value to a special one that signals we should use a default texture
 			// rather than the dynamic one for the player
@@ -1147,6 +1272,12 @@ void IUIScene_CraftingMenu::DisplayIngredients()
 					int id=pRecipeIngredientsRequired[iRecipy].uiGridA[x+y*3]&0x00FFFFFF;
 					assert(id!=0);
 					int iAuxVal=(pRecipeIngredientsRequired[iRecipy].uiGridA[x+y*3]&0xFF000000)>>24;
+
+					// sails: stores the log type currently show in the preview
+					if (id == Tile::treeTrunk_Id && (iAuxVal & 0xFF) == 0xFF)
+					{
+                        iAuxVal = m_iDisplayLogAuxValue;
+					}
 
 					// 4J Stu - For clocks and compasses we set the aux value to a special one that signals we should use a default texture
 					// rather than the dynamic one for the player

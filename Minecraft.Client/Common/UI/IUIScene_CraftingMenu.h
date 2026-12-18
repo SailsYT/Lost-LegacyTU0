@@ -67,6 +67,8 @@ protected:
 	int m_iIngredientsMaxSlotC;
 	int m_iDisplayDescription;
 	int m_iIngredientsC;
+	// sails: metadata value of the log currently displayed in the preview
+    int m_iDisplayLogAuxValue;
 	bool m_bIgnoreKeyPresses;
 	bool m_bSplitscreen;
 
@@ -84,6 +86,8 @@ protected:
 	void UpdateHighlight();
 	void UpdateVerticalSlots();
 	void DisplayIngredients();
+	// sails: updates the displayed log type and advances to the next
+    bool UpdateWoodLogPre(bool bAdvance);
 	void UpdateTooltips();
 	void UpdateDescriptionText(bool);
 	void HandleInventoryUpdated();

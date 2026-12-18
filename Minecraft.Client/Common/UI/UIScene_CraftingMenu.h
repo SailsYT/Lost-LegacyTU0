@@ -54,11 +54,15 @@ private:
 
 	int m_iMenuInventoryStart;
 	int m_iMenuHotBarStart;
+	// sails: next log preview update, in millisecs
+    int64_t m_iNextWoodPreTime;
 
 public:
 	UIScene_CraftingMenu(int iPad, void *initData, UILayer *parentLayer);
 
 	virtual void handleDestroy();
+
+    virtual void tick();
 
 	virtual EUIScene getSceneType();
 
