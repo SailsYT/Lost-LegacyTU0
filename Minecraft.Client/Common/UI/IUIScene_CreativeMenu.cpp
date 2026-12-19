@@ -207,7 +207,7 @@ void IUIScene_CreativeMenu::staticCtor()
 		ITEM(Item::hatchet_wood_Id)
 		ITEM(Item::hoe_wood_Id)
 
-		ITEM(Item::emptyMap_Id)
+		ITEM(Item::map_Id)
 		ITEM(Item::helmet_chain_Id)
 		ITEM(Item::chestplate_chain_Id)
 		ITEM(Item::leggings_chain_Id)
