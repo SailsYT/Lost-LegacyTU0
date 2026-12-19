@@ -9,6 +9,7 @@
 #include "../../TexturePackRepository.h"
 #include "../../DLCTexturePack.h"
 #include "Common/DLC/DLCAudioFile.h"
+#include <filesystem>
 
 #ifdef __PSVITA__
 #include <audioout.h>
@@ -166,6 +167,13 @@ std::vector<MiniAudioSound*> m_activeSounds;
 /////////////////////////////////////////////
 void SoundEngine::init(Options* pOptions)
 {
+    // sails: clear the list before each run
+    m_userTracks.clear();
+
+	// sails: create the folder for custom music
+	// if it already exists, dont recreate it 
+	std::filesystem::create_directories("user_playlist");
+
     app.DebugPrintf("---SoundEngine::init\n");
 
     m_engineConfig = ma_engine_config_init();
@@ -187,8 +195,25 @@ void SoundEngine::init(Options* pOptions)
     m_bSystemMusicPlaying = false;
 
     app.DebugPrintf("---miniaudio initialized\n");
-	
+
+	// sails: find the ogg files in the user playlist folder
+	for (const auto& entry : std::filesystem::recursive_directory_iterator("user_playlist"))
+	{
+		if (entry.path().extension() == ".ogg")
+		{
+            m_userTracks.push_back(entry.path().string());
+		}
+	}
+    app.DebugPrintf("Random pick: %s\n", getRandomUserTrack().c_str());
     return;
+}
+
+// sails: pick a random track from the "user_playlist" folder
+std::string SoundEngine::getRandomUserTrack()
+{
+    if (m_userTracks.empty()) return "";
+    int i = random->nextInt((int)m_userTracks.size());
+    return m_userTracks[i];
 }
 
 void SoundEngine::SetStreamingSounds(int iOverworldMin, int iOverWorldMax, int iNetherMin, int iNetherMax, int iEndMin, int iEndMax, int iCD1)
@@ -672,6 +697,11 @@ void SoundEngine::playStreaming(const wstring& name, float x, float y , float z,
 	// Level audio will be played when a play with an empty name comes in
 	// CD audio will be played when a named stream comes in
 
+	// sails: i hate this disc
+	// grr hangry
+    m_playingUserDisc = (name == L"user_playlist");
+    app.DebugPrintf("Disc name: %ls, flag: %d\n", name.c_str(), m_playingUserDisc);
+
 	m_StreamingAudioInfo.x=x;
 	m_StreamingAudioInfo.y=y;
 	m_StreamingAudioInfo.z=z;
@@ -1141,6 +1171,17 @@ void SoundEngine::playMusicUpdate()
 			// 			wstring name = m_szStreamFileA[m_musicID];
 			// 			char *SoundName = (char *)ConvertSoundPathToName(name);
 			// 			strcat((char *)szStreamName,SoundName);
+
+			// sails: make the game read the user_playlist folder
+			if (m_playingUserDisc)
+			{
+                std::string track = getRandomUserTrack();
+
+				if (!track.empty())
+				{
+                    strcpy_s(m_szStreamName, sizeof(m_szStreamName), track.c_str());
+				}
+			}
 
 			FILE* pFile = nullptr;
 			

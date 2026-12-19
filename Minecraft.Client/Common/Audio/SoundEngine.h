@@ -187,6 +187,13 @@ private:
 	int m_iStream_CD_1;
 	bool *m_bHeardTrackA;
 
+	// sails: user track playlist related 
+	// this fucking shit dont work >:(
+    std::vector<std::string> m_userTracks;
+    bool m_playingUserDisc = false;
+    std::string getRandomUserTrack();
+	
+
 #ifdef __ORBIS__
 	int32_t m_hBGMAudio;
 #endif

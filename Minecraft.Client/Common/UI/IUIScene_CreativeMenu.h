@@ -17,7 +17,7 @@ public:
 		eCreativeInventoryTab_Materials,
 		eCreativeInventoryTab_Food,
 		eCreativeInventoryTab_ToolsWeaponsArmor,
-		eCreativeInventoryTab_Brewing,
+        eCreativeInventoryTab_Brewing, // sails: will remove this later, cant be arsed with iggy today
 		eCreativeInventoryTab_Misc,
 		eCreativeInventoryTab_COUNT,
 	};

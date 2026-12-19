@@ -361,6 +361,8 @@ public:
 	static Item *record_10;
 	static Item *record_11;
 	static Item *record_12;
+	// sails: the user playlist disc
+	static Item *record_userPlaylist;
 
 	// TU9
 	static Item *fireball;
@@ -559,6 +561,8 @@ public:
 
 	// 4J-PB - this one isn't playable in the PC game, but is fine in ours
 	static const int record_08_Id			= 2267;
+	// sails: user playlist disc
+    static const int record_userPlaylist_Id = 2268;
 
 	// TU9
 	static const int fireball_Id			 = 385;

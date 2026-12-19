@@ -172,6 +172,8 @@ Item *Item::record_09 = nullptr;
 Item *Item::record_10 = nullptr;
 Item *Item::record_11 = nullptr;
 Item *Item::record_12 = nullptr;
+// sails: the user playlist disc
+Item *Item::record_userPlaylist = nullptr;
 
 ShearsItem *Item::shears = nullptr;
 
@@ -432,6 +434,7 @@ void Item::staticCtor()
 	Item::record_11 =			( new RecordingItem(2009, L"ward") )								->setIconName(L"record")->setDescriptionId(IDS_ITEM_RECORD_10)->setUseDescriptionId(IDS_DESC_RECORD);
 	Item::record_12 =			( new RecordingItem(2010, L"11") )									->setIconName(L"record")->setDescriptionId(IDS_ITEM_RECORD_11)->setUseDescriptionId(IDS_DESC_RECORD);
 	Item::record_08 =			( new RecordingItem(2011, L"where are we now") )					->setIconName(L"record")->setDescriptionId(IDS_ITEM_RECORD_12)->setUseDescriptionId(IDS_DESC_RECORD);
+	Item::record_userPlaylist = ( new RecordingItem(2012, L"user_playlist") )					    ->setIconName(L"record")->setDescriptionId(IDS_ITEM_RECORD_12)->setUseDescriptionId(IDS_DESC_RECORD);
 
 	// TU9
 	// putting the fire charge in as a torch, so that it stacks without being near the middle of the selection boxes

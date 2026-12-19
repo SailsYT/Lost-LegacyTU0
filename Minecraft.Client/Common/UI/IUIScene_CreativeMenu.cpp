@@ -180,6 +180,7 @@ void IUIScene_CreativeMenu::staticCtor()
 		ITEM(Item::book_Id)
 		ITEM(Item::record_01_Id)
 		ITEM(Item::record_02_Id)
+		ITEM(Item::record_userPlaylist_Id)
 
 	// Food
 	DEF(eCreativeInventory_Food)
@@ -325,16 +326,16 @@ void IUIScene_CreativeMenu::staticCtor()
 
 	ECreative_Inventory_Groups brewingGroup[] = {eCreativeInventory_Brewing, eCreativeInventory_Potions_Level2_Extended, eCreativeInventory_Potions_Extended, eCreativeInventory_Potions_Level2, eCreativeInventory_Potions_Basic};
 
-	// Just use the text LT - the graphic doesn't fit in splitscreen either
-	// In 480p there's not enough room for the LT button, so use text instead
-	//if(!RenderManager.IsHiDef() && !RenderManager.IsWidescreen())
-	{
-		specs[eCreativeInventoryTab_Brewing] = new TabSpec(L"Brewing", IDS_GROUPNAME_POTIONS_480, 5, brewingGroup);
-	}
-	// 	else
-	// 	{
-	// 		specs[eCreativeInventoryTab_Brewing] = new TabSpec(L"icon_brewing.png", IDS_GROUPNAME_POTIONS, 1, brewingGroup, 4, potionsGroup);
-	// 	}
+    // Just use the text LT - the graphic doesn't fit in splitscreen either
+    // In 480p there's not enough room for the LT button, so use text instead
+    // if(!RenderManager.IsHiDef() && !RenderManager.IsWidescreen())
+    {
+        specs[eCreativeInventoryTab_Brewing] = new TabSpec(L"Brewing", IDS_GROUPNAME_POTIONS_480, 5, brewingGroup);
+    }
+    // 	else
+    // 	{
+    // 		specs[eCreativeInventoryTab_Brewing] = new TabSpec(L"icon_brewing.png", IDS_GROUPNAME_POTIONS, 1, brewingGroup, 4, potionsGroup);
+    // 	}
 
 #ifndef _CONTENT_PACKAGE
 	ECreative_Inventory_Groups miscGroup[] = {eCreativeInventory_Misc};
