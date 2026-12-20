@@ -1023,7 +1023,7 @@ void SoundEngine::playMusicUpdate()
         Minecraft *pMinecraft = Minecraft::GetInstance();
         bool anyPlayer = false;
 
-		for (unsigned int i = 0; 1 < MAX_LOCAL_PLAYERS; i++)
+		for (unsigned int i = 0; i < MAX_LOCAL_PLAYERS; i++)
 		{
 			if (pMinecraft->localplayers[i] != nullptr)
 			{
