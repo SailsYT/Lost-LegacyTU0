@@ -220,7 +220,9 @@ void UIScene_CreativeMenu::updateTabHighlightAndText(ECreativeInventoryTabs tab)
 	IggyDataValue value[1];
 
 	value[0].type = IGGY_DATATYPE_number;
-	value[0].number = static_cast<F64>(tab);
+	// sails: bitch ass swf demands the tab number 7 to highlight misc
+	// i removed brewing from the code so this fix will have to do for now
+	value[0].number = static_cast<F64>(tab == eCreativeInventoryTab_Misc ? 7 : tab);
 
 	IggyResult out = IggyPlayerCallMethodRS ( getMovie() , &result, IggyPlayerRootPath( getMovie() ) , m_funcSetActiveTab , 1 , value );
 

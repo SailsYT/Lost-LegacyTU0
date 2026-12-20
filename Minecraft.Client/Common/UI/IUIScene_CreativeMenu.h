@@ -17,7 +17,6 @@ public:
 		eCreativeInventoryTab_Materials,
 		eCreativeInventoryTab_Food,
 		eCreativeInventoryTab_ToolsWeaponsArmor,
-        eCreativeInventoryTab_Brewing, // sails: will remove this later, cant be arsed with iggy today
 		eCreativeInventoryTab_Misc,
 		eCreativeInventoryTab_COUNT,
 	};
@@ -32,11 +31,6 @@ public:
 		eCreativeInventory_Materials,
 		eCreativeInventory_Food,
 		eCreativeInventory_ToolsArmourWeapons,
-		eCreativeInventory_Brewing,
-		eCreativeInventory_Potions_Basic,
-		eCreativeInventory_Potions_Level2,
-		eCreativeInventory_Potions_Extended,
-		eCreativeInventory_Potions_Level2_Extended,
 		eCreativeInventory_Misc,
 		eCreativeInventory_ArtToolsDecorations,
 		eCreativeInventory_ArtToolsMisc,

@@ -324,19 +324,6 @@ void IUIScene_CreativeMenu::staticCtor()
 	ECreative_Inventory_Groups toolsGroup[] = {eCreativeInventory_ToolsArmourWeapons};
 	specs[eCreativeInventoryTab_ToolsWeaponsArmor] = new TabSpec(L"Tools", IDS_GROUPNAME_TOOLS_WEAPONS_ARMOR, 1, toolsGroup);
 
-	ECreative_Inventory_Groups brewingGroup[] = {eCreativeInventory_Brewing, eCreativeInventory_Potions_Level2_Extended, eCreativeInventory_Potions_Extended, eCreativeInventory_Potions_Level2, eCreativeInventory_Potions_Basic};
-
-    // Just use the text LT - the graphic doesn't fit in splitscreen either
-    // In 480p there's not enough room for the LT button, so use text instead
-    // if(!RenderManager.IsHiDef() && !RenderManager.IsWidescreen())
-    {
-        specs[eCreativeInventoryTab_Brewing] = new TabSpec(L"Brewing", IDS_GROUPNAME_POTIONS_480, 5, brewingGroup);
-    }
-    // 	else
-    // 	{
-    // 		specs[eCreativeInventoryTab_Brewing] = new TabSpec(L"icon_brewing.png", IDS_GROUPNAME_POTIONS, 1, brewingGroup, 4, potionsGroup);
-    // 	}
-
 #ifndef _CONTENT_PACKAGE
 	ECreative_Inventory_Groups miscGroup[] = {eCreativeInventory_Misc};
 	ECreative_Inventory_Groups debugMiscGroup[] = {eCreativeInventory_ArtToolsMisc};
@@ -644,7 +631,6 @@ IUIScene_AbstractContainerMenu::ESceneSection IUIScene_CreativeMenu::GetSectionA
 	case eSectionInventoryCreativeTab_3:
 	case eSectionInventoryCreativeTab_4:
 	case eSectionInventoryCreativeTab_5:
-	case eSectionInventoryCreativeTab_6:
 	case eSectionInventoryCreativeTab_7:
 	case eSectionInventoryCreativeSlider:
 		/* do nothing */
