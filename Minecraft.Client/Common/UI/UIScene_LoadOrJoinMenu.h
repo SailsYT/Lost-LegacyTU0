@@ -23,6 +23,7 @@ private:
 #if defined(_XBOX_ONE) || defined(__ORBIS__) || defined(_WINDOWS64)
 		eControl_SpaceIndicator,
 #endif
+		eControl_OnlineGame,
 	};
 
 	enum EState
@@ -55,9 +56,12 @@ protected:
 #if defined(_XBOX_ONE) || defined(__ORBIS__) || defined(_WINDOWS64)
 	UIControl_SpaceIndicatorBar m_spaceIndicatorSaves;
 #endif
+	UIControl_CheckBox m_checkboxOnline;
 
 private:
 	UI_BEGIN_MAP_ELEMENTS_AND_NAMES(UIScene)		
+		UI_MAP_ELEMENT( m_checkboxOnline, "OnlineGame")
+
 		UI_MAP_ELEMENT( m_buttonListSaves, "SavesList")
 		UI_MAP_ELEMENT( m_buttonListGames, "JoinList")
 
