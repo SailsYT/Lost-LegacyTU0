@@ -257,6 +257,10 @@ UIScene_LoadOrJoinMenu::UIScene_LoadOrJoinMenu(int iPad, void *initData, UILayer
 
     m_bMultiplayerAllowed = ProfileManager.IsSignedInLive( m_iPad ) && ProfileManager.AllowedToPlayMultiplayer(m_iPad);
 
+    bool bGameSetting_Online = (app.GetGameSettings(m_iPad,eGameSetting_Online)!=0);
+    m_checkboxOnline.SetEnable(m_bMultiplayerAllowed);
+    m_checkboxOnline.init(app.GetString(IDS_ONLINE_GAME), eControl_OnlineGame, m_bMultiplayerAllowed && bGameSetting_Online);
+
 #ifdef _XBOX_ONE
 	// 4J-PB - in order to buy the skin packs & texture packs, we need the signed offer ids for them, which we get in the availability info
 	// we need to retrieve this info though, so do it here
@@ -1401,6 +1405,14 @@ void UIScene_LoadOrJoinMenu::handleInput(int iPad, int key, bool repeat, bool pr
     case ACTION_MENU_PAGEUP:
     case ACTION_MENU_PAGEDOWN:
         sendInputToMovie(key, repeat, pressed, released);
+        if(m_bMultiplayerAllowed)
+        {
+            bool bOnlineGame = m_checkboxOnline.IsChecked();
+            if((app.GetGameSettings(m_iPad,eGameSetting_Online)!=0) != bOnlineGame)
+            {
+                app.SetGameSettings(m_iPad,eGameSetting_Online,bOnlineGame?1:0);
+            }
+        }
         handled = true;
         break;
     case ACTION_MENU_OTHER_STICK_UP:
@@ -2195,11 +2207,13 @@ void UIScene_LoadOrJoinMenu::handleTimerComplete(int id)
             {
                 if( bMultiplayerAllowed )
                 {
-                    // 					m_CheckboxOnline.SetEnable(TRUE);
-                    // 					m_CheckboxPrivate.SetEnable(TRUE);
+                    m_checkboxOnline.SetEnable(true);
+                    m_checkboxOnline.setChecked(app.GetGameSettings(m_iPad,eGameSetting_Online)!=0);
                 }
                 else
                 {
+                    m_checkboxOnline.SetEnable(false);
+                    m_checkboxOnline.setChecked(false);
                     m_bInParty = false;
                     m_buttonListGames.clearList();
                     m_controlJoinTimer.setVisible( true );
