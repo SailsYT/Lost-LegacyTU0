@@ -10,6 +10,7 @@
 #include "../../DLCTexturePack.h"
 #include "Common/DLC/DLCAudioFile.h"
 #include <filesystem>
+#include <algorithm>
 
 #ifdef __PSVITA__
 #include <audioout.h>
@@ -199,12 +200,15 @@ void SoundEngine::init(Options* pOptions)
 	// sails: find the ogg files in the user playlist folder
 	for (const auto& entry : std::filesystem::recursive_directory_iterator("user_playlist"))
 	{
-		if (entry.path().extension() == ".ogg")
+        std::string ext = entry.path().extension().string();
+        std::transform(ext.begin(), ext.end(), ext.begin(), ::towlower);
+		// add support for MP3 and WAV
+        if (ext == ".ogg" || ext == ".mp3" || ext == ".wav")
 		{
             m_userTracks.push_back(entry.path().string());
 		}
 	}
-    app.DebugPrintf("Random pick: %s\n", getRandomUserTrack().c_str());
+
     return;
 }
 
@@ -212,8 +216,20 @@ void SoundEngine::init(Options* pOptions)
 std::string SoundEngine::getRandomUserTrack()
 {
     if (m_userTracks.empty()) return "";
-    int i = random->nextInt((int)m_userTracks.size());
-    return m_userTracks[i];
+
+	// rewriting ts so people dont get the same song looped
+	if (m_unplayedUTracks.empty())
+	{
+        m_unplayedUTracks = m_userTracks;
+	}
+
+	int i = random->nextInt((int)m_unplayedUTracks.size());
+	// remember what track has been randomly selected
+	// then remove it from teh unplayed list when finsihed 
+    std::string track = m_unplayedUTracks[i];
+	m_unplayedUTracks.erase(m_unplayedUTracks.begin() + i);
+
+	return track;
 }
 
 void SoundEngine::SetStreamingSounds(int iOverworldMin, int iOverWorldMax, int iNetherMin, int iNetherMax, int iEndMin, int iEndMax, int iCD1)

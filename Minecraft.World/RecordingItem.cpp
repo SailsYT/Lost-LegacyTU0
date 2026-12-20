@@ -49,7 +49,15 @@ void RecordingItem::appendHoverText(shared_ptr<ItemInstance> itemInstance, share
 	eMinecraftColour color = getRarity(shared_ptr<ItemInstance>())->color;
 
 	wchar_t text[256];
-	swprintf(text, 256, L"%ls %ls", L"C418 -", recording.c_str());
+	// sails: changed the name of the user playlist to "Your Playlist" in game
+	if (recording == L"user_playlist")
+	{
+        swprintf(text, 256, L"%ls", L"Your Playlist");
+    }
+    else
+    {
+        swprintf(text, 256, L"%ls %ls", L"C418 -", recording.c_str());
+    }
 
 	lines->push_back(HtmlString(text, color));
 }
@@ -75,4 +83,15 @@ RecordingItem *RecordingItem::getByName(const wstring &name)
 	{
 		return nullptr;
 	}
+}
+
+// sails: changes the hover name of the user_playlist disc
+wstring RecordingItem::getHoverName(shared_ptr<ItemInstance> itemInstance)
+{
+	if (L"user_playlist")
+	{
+        return L"Infinite Music Disc";
+	}
+
+	return Item::getHoverName(itemInstance);
 }

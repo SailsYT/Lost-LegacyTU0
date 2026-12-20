@@ -2611,9 +2611,17 @@ void LevelRenderer::cull(Culler *culler, float a)
 
 void LevelRenderer::playStreamingMusic(const wstring& name, int x, int y, int z)
 {
+	// sails: changed this to fix the buggy tool tip when playing the "user_playlist" disc
 	if (name != L"")
 	{
-		mc->gui->setNowPlaying(L"C418 - " + name);
+		if (L"user_playlist")
+		{
+            mc->gui->setNowPlaying(L"Your Playlist");
+        }
+        else
+        {
+            mc->gui->setNowPlaying(L"C418 - " + name);
+        }
 	}
 	mc->soundEngine->playStreaming(name, static_cast<float>(x), static_cast<float>(y), static_cast<float>(z), 1, 1);
 }

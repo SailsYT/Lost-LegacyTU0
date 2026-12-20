@@ -190,6 +190,7 @@ private:
 	// sails: user track playlist related 
 	// this fucking shit dont work >:(
     std::vector<std::string> m_userTracks;
+    std::vector<std::string> m_unplayedUTracks;
     bool m_playingUserDisc = false;
     std::string getRandomUserTrack();
 	
