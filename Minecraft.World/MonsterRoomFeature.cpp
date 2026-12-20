@@ -20,10 +20,7 @@ WeighedTreasure *MonsterRoomFeature::monsterRoomTreasure[MonsterRoomFeature::TRE
 		new WeighedTreasure(Item::redStone_Id, 0, 1, 4, 10),
 		new WeighedTreasure(Item::record_01_Id, 0, 1, 1, 10),
 		new WeighedTreasure(Item::record_02_Id, 0, 1, 1, 10),
-		new WeighedTreasure(Item::nameTag_Id, 0, 1, 1, 10),
-		new WeighedTreasure(Item::horseArmorGold_Id, 0, 1, 1, 2),
-		new WeighedTreasure(Item::horseArmorMetal_Id, 0, 1, 1, 5),
-		new WeighedTreasure(Item::horseArmorDiamond_Id, 0, 1, 1, 1),
+		new WeighedTreasure(Item::record_userPlaylist_Id, 0, 1, 1, 10),
 };
 
 bool MonsterRoomFeature::place(Level *level, Random *random, int x, int y, int z)

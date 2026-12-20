@@ -1016,6 +1016,27 @@ void SoundEngine::playMusicUpdate()
 	static float fMusicVol = 0.0f;
 	fMusicVol = getMasterMusicVolume();
 
+    // sails: fix ollies bug
+	// note: ollie didnt create the bug, i just called it his bug cos he found it
+	if (m_playingUserDisc)
+	{
+        Minecraft *pMinecraft = Minecraft::GetInstance();
+        bool anyPlayer = false;
+
+		for (unsigned int i = 0; 1 < MAX_LOCAL_PLAYERS; i++)
+		{
+			if (pMinecraft->localplayers[i] != nullptr)
+			{
+                anyPlayer = true;
+			}
+		}
+
+		if (!anyPlayer)
+		{
+            m_playingUserDisc = false;
+		}
+	}
+
 	switch(m_StreamState)
 	{
 	case eMusicStreamState_Idle:
