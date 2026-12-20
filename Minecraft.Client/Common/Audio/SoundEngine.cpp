@@ -1455,6 +1455,15 @@ void SoundEngine::playMusicUpdate()
 
 	case eMusicStreamState_Completed:
 		{	
+		    // sails: continue playing music if theres more than one track in user_playlist
+		    if (m_playingUserDisc)
+		    {
+				m_iMusicDelay = 0;
+				m_StreamState = eMusicStreamState_Idle;
+
+				break;
+			}
+
 			// random delay of up to 3 minutes for music
 			m_iMusicDelay = random->nextInt(20 * 60 * 3);//random->nextInt(20 * 60 * 10) + 20 * 60 * 10;
 			// Check if we have a local player in The Nether or in The End, and play that music if they are

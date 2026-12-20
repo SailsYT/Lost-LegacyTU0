@@ -61,14 +61,7 @@ const Rarity *RecordingItem::getRarity(shared_ptr<ItemInstance> itemInstance)
 
 void RecordingItem::registerIcons(IconRegister *iconRegister)
 {
-	if (recording == L"user_playlist")
-	{
-        icon = iconRegister->registerIcon(L"record_cat");
-    }
-    else
-    {
-        icon = iconRegister->registerIcon(L"record_" + recording);
-    }
+    icon = iconRegister->registerIcon(L"record_" + recording);
 }
 
 RecordingItem *RecordingItem::getByName(const wstring &name)

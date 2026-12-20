@@ -145,6 +145,8 @@ void UIScene_CreativeMenu::handleOtherClicked(int iPad, ESceneSection eSection, 
 	case eSectionInventoryCreativeTab_7:
 		{
 			ECreativeInventoryTabs tab = static_cast<ECreativeInventoryTabs>((int)eCreativeInventoryTab_BuildingBlocks + (int)eSection - (int)eSectionInventoryCreativeTab_0);
+            // sails: fixes the crash that happens when the player moves to teh misc tab by clicking with a mouse
+			if (eSection == eSectionInventoryCreativeTab_7) tab = eCreativeInventoryTab_Misc;
 			if(tab != m_curTab)
 			{
 				switchTab(tab);
