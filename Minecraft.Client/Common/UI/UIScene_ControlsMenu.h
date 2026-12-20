@@ -47,6 +47,8 @@ private:
 
 	UIControl_Label m_labelCurrentLayout;
 	UIControl_Label m_labelVersion;
+	UIControl_Label m_labelTitleLayout;
+	UIControl_Label m_labelControlsTitle;
 	UIControl_Label m_labelsPad[e_PadCOUNT];
 	UIControl m_controlLines[e_PadCOUNT];
 	UIControl_Button m_buttonLayouts[3];
@@ -113,6 +115,9 @@ private:
 		UI_MAP_NAME( m_funcSetPlatform, L"SetPlatform")
 		UI_MAP_NAME( m_funcSetControllerLayout, L"SetControllerLayout")
 		UI_MAP_ELEMENT( m_labelVersion, "Version")
+		UI_MAP_ELEMENT( m_labelVersion, "Version")
+		UI_MAP_ELEMENT( m_labelTitleLayout, "TitleLayout")
+		UI_MAP_ELEMENT( m_labelControlsTitle, "ControlsTitle")
 	UI_END_MAP_ELEMENTS_AND_NAMES()
 public:
 	UIScene_ControlsMenu(int iPad, void *initData, UILayer *parentLayer);
