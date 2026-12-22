@@ -57,6 +57,9 @@ public:
 		HellishEnds, //
 		MikusWorld, //
 		Nightly, //
+		Rainbow, //
+		Classy, //
+
 
 		LAST_VALUE
 	};
