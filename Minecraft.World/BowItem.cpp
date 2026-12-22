@@ -30,8 +30,9 @@ void BowItem::releaseUsing(shared_ptr<ItemInstance> itemInstance, Level *level, 
 		if (pow < 0.1) return;
 		if (pow > 1) pow = 1;
 
-		shared_ptr<Arrow> arrow = std::make_shared<Arrow>(level, player, pow * 2.0f);
-		if (pow == 1) arrow->setCritArrow(true);
+		// sails: beta arrow speed :p
+		shared_ptr<Arrow> arrow = std::make_shared<Arrow>(level, player, pow * 1.0f);
+        arrow->setBaseDamage(2.6);
 		int damageBonus = EnchantmentHelper::getEnchantmentLevel(Enchantment::arrowBonus->id, itemInstance);
 		if (damageBonus > 0)
 		{
@@ -46,7 +47,6 @@ void BowItem::releaseUsing(shared_ptr<ItemInstance> itemInstance, Level *level, 
 		{
 			arrow->setOnFire(100);
 		}
-		itemInstance->hurtAndBreak(1, player);
 
 		level->playEntitySound(player, eSoundType_RANDOM_BOW, 1.0f, 1 / (random->nextFloat() * 0.4f + 1.2f) + pow * 0.5f);
 
@@ -81,7 +81,8 @@ shared_ptr<ItemInstance> BowItem::use(shared_ptr<ItemInstance> instance, Level *
 {
 	if (player->abilities.instabuild || player->inventory->hasResource(Item::arrow_Id))
 	{
-		player->startUsingItem(instance, getUseDuration(instance));
+		// sails: no bow animation :3
+		releaseUsing(instance, level, player, getUseDuration(instance) - MAX_DRAW_DURATION);
 	}
 	return instance;
 }
