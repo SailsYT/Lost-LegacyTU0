@@ -63,6 +63,7 @@ bool g_Woody = false;
 bool g_awwMan = false;
 bool g_Triple = false;
 bool g_xpFeet = false;
+bool g_yeet = false;
 
 float g_cheatSnd = 0.0f; // Sails: added for cheat soundFXs (0 means nothing to play)
 
@@ -634,6 +635,13 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 			{
 				g_xpFeet = !g_xpFeet; // Sails: this code allows the Xp sound to play every time the player walks
 				g_cheatSnd = g_xpFeet ? 1.5f : 0.5f;
+				g_cheatBuf.clear();
+			}
+			// sails: add yeet (triple shot) bow cheat
+			else if (Bufendswith(g_cheatBuf, "y33t"))
+			{
+				g_yeet = !g_yeet; 
+				g_cheatSnd = g_yeet ? 1.8f : 0.69f;
 				g_cheatBuf.clear();
 			}
 		}

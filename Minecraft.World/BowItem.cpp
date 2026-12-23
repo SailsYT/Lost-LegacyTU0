@@ -8,6 +8,9 @@
 #include "BowItem.h"
 #include "SoundTypes.h"
 
+// sails: added for yeet cheat
+extern bool g_yeet;
+
 const wstring BowItem::TEXTURE_PULL[] = {L"bow_pull_0", L"bow_pull_1", L"bow_pull_2"};
 
 BowItem::BowItem(int id) : Item( id )
@@ -59,6 +62,29 @@ void BowItem::releaseUsing(shared_ptr<ItemInstance> itemInstance, Level *level, 
 			player->inventory->removeResource(Item::arrow_Id);
 		}
 		if (!level->isClientSide) level->addEntity(arrow);
+
+		// sails: y33t cheat code
+		// spawns two extra arrows whenever u shoot, these cant be picked up in survival
+		if (g_yeet && !level->isClientSide)
+		{
+            float oldRot = player->yRot;
+
+			// -1 is left arrow, 1 is right arrow
+            // this value (1/-1) can be changed to shoot a LOT
+			// for example: for (int side = -10; side <= 10; side++) will shoot 10 extra arrows on L/R
+			for (int side = -1; side <= 1; side += 2)
+			{
+				// if changing the ammount of arrows, lower 10.0f
+				// if you wanna shoot 10 arrows from each side change this num to around 3.0f
+                player->yRot = oldRot + side * 10.0f;
+                shared_ptr<Arrow> extra = std::make_shared<Arrow>(level, player, pow * 1.0f);
+                extra->setBaseDamage(2.6);
+                extra->pickup = Arrow::PICKUP_CREATIVE_ONLY;
+                level->addEntity(extra);
+			}
+
+			player->yRot = oldRot;
+		}
 	}
 }
 

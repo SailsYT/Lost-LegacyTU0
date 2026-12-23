@@ -49,7 +49,7 @@ const _Motive *Painting::Motive::values[] = {
     new _Motive(L"HellishEnds", 32, 32, 8 * 16, 6 * 16), ////
     new _Motive(L"MikusWorld", 32, 32, 6 * 16, 6 * 16), ////
     new _Motive(L"Nightly", 32, 16, 10 * 16, 2 * 16), ////
-    new _Motive(L"Rainbow", 32, 16, 8 * 16, 3 * 16), ////
+    new _Motive(L"Inf", 32, 16, 8 * 16, 3 * 16), ////
     new _Motive(L"Classy", 32, 16, 10 * 16, 3 * 16), ////
 };
 
