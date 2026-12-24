@@ -59,20 +59,33 @@ int TallGrass::getColor(LevelSource *level, int x, int y, int z )
 // Aron - Brought back 2012
 int TallGrass::getColor(LevelSource *level, int x, int y, int z, int data)
 {
+
     Biome *biome = level->getBiome(x, z);
+
+	// Swampland grass colour
+    if (biome == Biome::swampland)
+    {
+        return Minecraft::GetInstance()->getColourTable()->getColor(
+            eMinecraftColour_Grass_Swampland);
+    }
+
     if (biome == Biome::desert || biome == Biome::plains || biome == Biome::forest || biome == Biome::rainforest)
     {
         int hash = (x * 374761393 + y * 668265263 + z * 2147483647);
-        hash = (hash ^ (hash >> 13)) * 1274126177;
-        eMinecraftColour col = ((hash >> 16) & 1) ? eMinecraftColour_Grass_Jungle : eMinecraftColour_Grass_Plains;
+        const unsigned int choice = static_cast<unsigned int>(hash) % 3u;
+
+        eMinecraftColour col =
+            (choice == 0) ? eMinecraftColour_Grass_Forest : (choice == 1) ? eMinecraftColour_Grass_Plains
+                                                                          : eMinecraftColour_Grass_Common;
+
         return Minecraft::GetInstance()->getColourTable()->getColor(col);
     }
-    else if (biome == Biome::taiga || biome == Biome::swampland || biome == Biome::iceFlats || biome == Biome::ocean || biome == Biome::frozenOcean)
+    else if (biome == Biome::taiga || biome == Biome::iceFlats || biome == Biome::ocean || biome == Biome::frozenOcean)
     {
-        return Minecraft::GetInstance()->getColourTable()->getColor(eMinecraftColour_Grass_Common);
+        return Minecraft::GetInstance()->getColourTable()->getColor(eMinecraftColour_Grass_Taiga);
     }
 
-    return Minecraft::GetInstance()->getColourTable()->getColor(eMinecraftColour_Grass_Common);
+    return Minecraft::GetInstance()->getColourTable()->getColor(eMinecraftColour_Grass_Taiga);
 }
 
 int TallGrass::getResource(int data, Random *random, int playerBonusLevel)

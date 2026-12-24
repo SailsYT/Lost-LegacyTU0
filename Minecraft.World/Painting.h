@@ -59,6 +59,8 @@ public:
 		Nightly, //
 		Inf, //
 		Classy, //
+		Bliss, //
+		RedDesert, //
 
 
 		LAST_VALUE

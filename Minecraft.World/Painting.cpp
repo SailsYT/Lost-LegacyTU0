@@ -51,6 +51,8 @@ const _Motive *Painting::Motive::values[] = {
     new _Motive(L"Nightly", 32, 16, 10 * 16, 2 * 16), ////
     new _Motive(L"Inf", 32, 16, 8 * 16, 3 * 16), ////
     new _Motive(L"Classy", 32, 16, 10 * 16, 3 * 16), ////
+    new _Motive(L"Bliss", 32, 16, 6 * 16, 3 * 16), ////
+    new _Motive(L"RedDesert", 32, 32, 4 * 16, 6 * 16), ////
 };
 
 // 4J Stu - Rather than creating a new string object here I am just using the
